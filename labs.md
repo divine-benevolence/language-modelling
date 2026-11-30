@@ -9,7 +9,7 @@ related:
 
 > **The one-sentence version:** every instrument from the guide on one bench — each one a few small, tested functions behind sliders, so you can check a chapter's arithmetic with your own numbers.
 
-Each lab also lives inside its chapter, next to the text that explains it; the link under each title takes you there. Their arithmetic is in [`assets/js/lm-labs.js`](https://github.com/karam-nus/language-modelling/blob/main/assets/js/lm-labs.js) as pure functions, and [`tools/test_labs.js`](https://github.com/karam-nus/language-modelling/blob/main/tools/test_labs.js) checks them against the numbers quoted in the chapters (`node tools/test_labs.js`). Accelerator specifications are shared with the companion [Chips guide](https://karam-nus.github.io/chips/).
+Each lab also lives inside its chapter, next to the text that explains it; the link under each title takes you there. Their arithmetic is in [`assets/js/lm-labs.js`](https://github.com/divine-benevolence/language-modelling/blob/main/assets/js/lm-labs.js) as pure functions, and [`tools/test_labs.js`](https://github.com/divine-benevolence/language-modelling/blob/main/tools/test_labs.js) checks them against the numbers quoted in the chapters (`node tools/test_labs.js`). Accelerator specifications are shared with the companion [Chips guide](https://divine-benevolence.github.io/chips/).
 
 {% include labgrid.html local=true %}
 

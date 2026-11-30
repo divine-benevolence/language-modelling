@@ -10,7 +10,7 @@ related:
 
 # Chapter 24 — GPU Architecture for ML
 
-Every performance number in this guide — tokens per second, MFU, the speed-up from FP8 or speculative decoding — is a consequence of a few hardware facts: how many multiply-adds a chip can do per second, how fast it can move bytes, and how big each level of its memory is. This chapter gives you those facts and the one model (the roofline) that ties them together. The companion [Chips guide](https://karam-nus.github.io/chips/) goes all the way down to the transistor.
+Every performance number in this guide — tokens per second, MFU, the speed-up from FP8 or speculative decoding — is a consequence of a few hardware facts: how many multiply-adds a chip can do per second, how fast it can move bytes, and how big each level of its memory is. This chapter gives you those facts and the one model (the roofline) that ties them together. The companion [Chips guide](https://divine-benevolence.github.io/chips/) goes all the way down to the transistor.
 
 > **The one-sentence version:** a GPU is a huge array of matrix-multiply units fed by a memory system that is ~300× slower than the units can consume, so the question for every LLM operation is whether it does enough arithmetic per byte to keep them busy.
 
@@ -206,7 +206,7 @@ To use them well, matrix dimensions should be multiples of the tile sizes (16, 6
 | NVIDIA Blackwell architecture | NVIDIA, 2024–25 | [nvidia.com/en-us/data-center/technologies/blackwell-architecture](https://www.nvidia.com/en-us/data-center/technologies/blackwell-architecture/) | Tensor memory, FP4 |
 | Roofline: An Insightful Visual Performance Model | Williams, Waterman & Patterson, 2009 | [doi.org/10.1145/1498765.1498785](https://doi.org/10.1145/1498765.1498785) | The roofline model |
 | Making Deep Learning Go Brrrr From First Principles | He, 2022 | [horace.io/brrr_intro.html](https://horace.io/brrr_intro.html) | Compute vs bandwidth vs overhead |
-| Chips guide — accelerator data and Chapters 11, 15 | karam-nus, 2026 | [karam-nus.github.io/chips](https://karam-nus.github.io/chips/) | Sourced dense specs; memory wall |
+| Chips guide — accelerator data and Chapters 11, 15 | divine-benevolence, 2026 | [divine-benevolence.github.io/chips](https://divine-benevolence.github.io/chips/) | Sourced dense specs; memory wall |
 | AMD Instinct MI355X / Google Ironwood specifications | AMD, Google, 2025 | [amd.com](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html) | Non-NVIDIA comparison |
 
 ---

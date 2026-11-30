@@ -13,7 +13,7 @@ In 2023 "agent" meant a demo that looped a chat model with a search tool. In 202
 
 > **The one-sentence version:** an agent is a model in a loop — think, call a tool, read the result, repeat — and everything hard about agents is about keeping that loop reliable, affordable and safe over hundreds of steps.
 
-> For a full treatment of agent architectures, frameworks and multi-agent systems, see the companion **[Agents Guide](https://karam-nus.github.io/agents/)**.
+> For a full treatment of agent architectures, frameworks and multi-agent systems, see the companion **[Agents Guide](https://divine-benevolence.github.io/agents/)**.
 
 ## The Agent Loop
 
