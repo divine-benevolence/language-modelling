@@ -194,7 +194,7 @@ At 16,000 GPUs, hardware failure is a daily event. Llama 3 405B's 54-day pre-tra
 - **Straggler detection**: one slow GPU slows every synchronous collective.
 - **Silent data corruption checks**: some faulty chips produce wrong numbers without crashing; loss and gradient-norm monitors catch them.
 
-[Chapter 13 of the Chips guide](https://karam-nus.github.io/chips/13_reliability_and_fault_tolerance.html) goes deeper on the hardware side.
+[Chapter 13 of the Chips guide](https://divine-benevolence.github.io/chips/13_reliability_and_fault_tolerance.html) goes deeper on the hardware side.
 
 ## Compute Estimation
 

@@ -1,6 +1,6 @@
 # Authoring Spec — Language Modelling Guide
 
-This file describes how the guide is written and built, so that new chapters and later edits stay consistent with the rest of the site and with the companion [Chips guide](https://github.com/karam-nus/chips). It is not published on the site (`_config.yml` excludes it).
+This file describes how the guide is written and built, so that new chapters and later edits stay consistent with the rest of the site and with the companion [Chips guide](https://github.com/divine-benevolence/chips). It is not published on the site (`_config.yml` excludes it).
 
 ## Audience and voice
 

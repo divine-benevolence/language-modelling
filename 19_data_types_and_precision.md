@@ -118,7 +118,7 @@ The fix for tiny formats is a **shared scale per small block**. Each block of 16
 | **NVFP4** (NVIDIA, 2025) | FP4 E2M1 | 16 | FP8 E4M3 + one FP32 per tensor | 4.5 | Blackwell |
 | DeepSeek-V3 FP8 recipe | FP8 E4M3 | 1×128 activations, 128×128 weights | FP32 | ~8 | Hopper (software scaling) |
 
-NVFP4's smaller blocks and finer-grained (non-power-of-two) scales typically lose less accuracy than MXFP4 at the same element width, at the cost of a quarter-bit more per value. The [Chips guide's Chapter 23](https://karam-nus.github.io/chips/23_number_formats_deep_dive.html) works through the encodings bit by bit.
+NVFP4's smaller blocks and finer-grained (non-power-of-two) scales typically lose less accuracy than MXFP4 at the same element width, at the cost of a quarter-bit more per value. The [Chips guide's Chapter 23](https://divine-benevolence.github.io/chips/23_number_formats_deep_dive.html) works through the encodings bit by bit.
 
 ## Mixed-Precision Training
 

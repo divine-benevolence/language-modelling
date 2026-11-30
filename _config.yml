@@ -2,7 +2,7 @@ title: "Language Modelling — The Complete Guide"
 short_title: "Language Modelling"
 description: "From tokens to the frontier: a first-principles guide to how large language models are built, trained, aligned, compressed and served — updated for late 2026, with tensor shapes on every page, verified code, and 26 interactive labs."
 baseurl: "/language-modelling"
-url: "https://karam-nus.github.io"
+url: "https://divine-benevolence.github.io"
 updated: "November 2026"
 
 markdown: kramdown

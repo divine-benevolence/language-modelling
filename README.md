@@ -1,7 +1,7 @@
 ---
 title: "Home"
 description: "From tokens to the frontier: a first-principles guide to how large language models are built, trained, aligned, compressed and served — updated for late 2026, with tensor shapes on every page, verified code and 26 interactive labs."
-website: https://karam-nus.github.io/language-modelling/
+website: https://divine-benevolence.github.io/language-modelling/
 ---
 
 # Language Modelling — The Complete Guide
@@ -77,7 +77,7 @@ website: https://karam-nus.github.io/language-modelling/
 </div>
 
 <div class="home-section" markdown="0">
-<div class="hs-head"><h2 id="companion-guides">Companion guides</h2><p>the rest of the family · <a href="https://karam-nus.github.io/" rel="noopener">karam-nus.github.io ↗</a></p></div>
+<div class="hs-head"><h2 id="companion-guides">Companion guides</h2><p>the rest of the family · <a href="https://divine-benevolence.github.io/" rel="noopener">divine-benevolence.github.io ↗</a></p></div>
 {% include family.html %}
 </div>
 
@@ -155,4 +155,4 @@ website: https://karam-nus.github.io/language-modelling/
 - **Numbers are dense and dated**: parameter counts, byte counts and FLOPs are computed, not quoted from memory, and the code that produced them is on the page.
 - **Labs are instruments, not toys**: their arithmetic lives in small pure functions tested against the chapters' own numbers.
 - **Press <kbd>/</kbd> or <kbd>⌘K</kbd> anywhere** to search every chapter, section and lab. The left rail is the residual stream; chapters you finish are marked.
-- Companion guides go further in their own directions: [Chips 101](https://karam-nus.github.io/chips/) below the CUDA line into the silicon (the labs' accelerator data comes from it), [Quantization 101](https://karam-nus.github.io/quantization/), [Inference](https://karam-nus.github.io/inference/), [Agents](https://karam-nus.github.io/agents/), [Evals 101](https://karam-nus.github.io/evals/) and more — all at [karam-nus.github.io](https://karam-nus.github.io/). Each chapter links the ones that fit it.
+- Companion guides go further in their own directions: [Chips 101](https://divine-benevolence.github.io/chips/) below the CUDA line into the silicon (the labs' accelerator data comes from it), [Quantization 101](https://divine-benevolence.github.io/quantization/), [Inference](https://divine-benevolence.github.io/inference/), [Agents](https://divine-benevolence.github.io/agents/), [Evals 101](https://divine-benevolence.github.io/evals/) and more — all at [divine-benevolence.github.io](https://divine-benevolence.github.io/). Each chapter links the ones that fit it.

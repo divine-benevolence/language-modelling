@@ -10,7 +10,7 @@ related:
 
 # Chapter 27 — ASICs & Specialized Accelerators
 
-NVIDIA GPUs train and serve most LLMs, but not all of them: Gemini is trained on TPUs, Claude on TPUs and Trainium as well as GPUs, and the fastest public inference endpoints in 2024–25 ran on SRAM-only chips. This chapter surveys the alternatives from an LLM practitioner's point of view; the [Chips guide](https://karam-nus.github.io/chips/) (Chapters 16, 21, 27) covers their internals.
+NVIDIA GPUs train and serve most LLMs, but not all of them: Gemini is trained on TPUs, Claude on TPUs and Trainium as well as GPUs, and the fastest public inference endpoints in 2024–25 ran on SRAM-only chips. This chapter surveys the alternatives from an LLM practitioner's point of view; the [Chips guide](https://divine-benevolence.github.io/chips/) (Chapters 16, 21, 27) covers their internals.
 
 > **The one-sentence version:** every accelerator is a bet on which resource LLMs will be short of — matmul throughput (TPUs, Trainium), memory bandwidth (SRAM-only and wafer-scale designs), memory capacity (AMD's big HBM stacks) — and its software stack decides whether that bet is usable.
 
@@ -243,7 +243,7 @@ Peak FLOPs are easy to put on a slide; usable FLOPs depend on the stack:
 | Think Fast: A Tensor Streaming Processor | Abts et al. (Groq), 2020 | [doi.org/10.1109/ISCA45697.2020.00023](https://doi.org/10.1109/ISCA45697.2020.00023) | LPU architecture |
 | Cerebras WSE-3 | Cerebras, 2024 | [cerebras.ai/chip](https://www.cerebras.ai/chip) | Wafer-scale specs |
 | Maia 200: The AI accelerator built for inference | Microsoft, 2026 | [blogs.microsoft.com](https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/) | Maia 200 |
-| Chips guide: accelerator atlas and Chapters 16, 21, 27 | karam-nus, 2026 | [karam-nus.github.io/chips/atlas.html](https://karam-nus.github.io/chips/atlas.html) | Sourced specs and architecture detail |
+| Chips guide: accelerator atlas and Chapters 16, 21, 27 | divine-benevolence, 2026 | [divine-benevolence.github.io/chips/atlas.html](https://divine-benevolence.github.io/chips/atlas.html) | Sourced specs and architecture detail |
 
 ---
 
