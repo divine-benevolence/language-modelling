@@ -15,10 +15,18 @@ vectorization:      { name: "Vectorization 101",      url: "https://divine-benev
 math:               { name: "Math 101",               url: "https://divine-benevolence.github.io/math/",               site: true,  about: "The mathematics underneath machine learning" }
 vision:             { name: "Vision",                 url: "https://divine-benevolence.github.io/vision/",             site: true,  about: "Computer vision with machine learning" }
 code:               { name: "ML Coding 101",          url: "https://divine-benevolence.github.io/code/",               site: true,  about: "Machine-learning coding" }
-training:           { name: "Training 101",           url: "https://github.com/divine-benevolence/training",           site: false, about: "Training models" }
+training:           { name: "Training 101",           url: "https://divine-benevolence.github.io/training/",           site: true,  about: "How networks are trained, from one GPU to thousands: the loop, parallelism, LLM post-training, QAT and QAD" }
+training-input:     { name: "Training · The Input Pipeline", url: "https://divine-benevolence.github.io/training/10_input_pipeline.html", site: true, about: "Keeping the GPU fed: DataLoader workers, pinned memory, finding the data stall" }
+training-optim:     { name: "Training · Optimizers", url: "https://divine-benevolence.github.io/training/04_optimizers.html", site: true, about: "SGD to Muon, with the optimizer race lab and runnable comparisons" }
+training-pretrain:  { name: "Training · Pre-Training at Scale", url: "https://divine-benevolence.github.io/training/24_pretraining_at_scale.html", site: true, about: "A tiny GPT pre-trained with the real recipe; stability at scale" }
+training-mid:       { name: "Training · Mid-Training & Long Context", url: "https://divine-benevolence.github.io/training/26_mid_training_and_long_context.html", site: true, about: "Annealing on curated data, RoPE scaling and YaRN" }
+training-sft:       { name: "Training · Supervised Fine-Tuning", url: "https://divine-benevolence.github.io/training/27_supervised_fine_tuning.html", site: true, about: "Chat templates, assistant-only loss, packing, recipes" }
+training-rl:        { name: "Training · RL for Reasoning", url: "https://divine-benevolence.github.io/training/30_rl_for_reasoning.html", site: true, about: "Verifiable rewards, GRPO, DAPO, Dr. GRPO and GSPO, with a runnable GRPO demo" }
+training-parallel:  { name: "Training · Composing N-D Parallelism", url: "https://divine-benevolence.github.io/training/21_composing_parallelism.html", site: true, about: "Device meshes and how Llama 3 and DeepSeek-V3 were laid out" }
+training-scaling:   { name: "Training · Scaling Laws & Compute", url: "https://divine-benevolence.github.io/training/25_scaling_laws_and_compute.html", site: true, about: "Kaplan, Chinchilla, over-training and a compute-optimal planner" }
 huggingface:        { name: "Hugging Face 101",       url: "https://github.com/divine-benevolence/huggingface",        site: false, about: "The Hugging Face ecosystem" }
 jax-essentials:     { name: "JAX 101",                url: "https://github.com/divine-benevolence/jax-essentials",     site: false, about: "JAX essentials" }
-model-optimization: { name: "Model Optimization 101", url: "https://github.com/divine-benevolence/model-optimization", site: false, about: "Making models smaller and faster" }
+model-optimization: { name: "Model Optimization 101", url: "https://divine-benevolence.github.io/model-optimization/", site: true,  about: "Making models smaller and faster" }
 networking:         { name: "Networking 101",         url: "https://github.com/divine-benevolence/networking",         site: false, about: "Networking" }
 weight-analysis:    { name: "Weight Analysis",        url: "https://github.com/divine-benevolence/weight-analysis",    site: false, about: "Per-channel weight distributions and histograms for models with quantization issues" }
-machine-learning:   { name: "Machine Learning 101",   url: "https://github.com/divine-benevolence/machine-learning",   site: false, about: "Machine-learning foundations" }
+machine-learning:   { name: "Machine Learning 101",   url: "https://divine-benevolence.github.io/machine-learning/",   site: true,  about: "Machine-learning foundations" }

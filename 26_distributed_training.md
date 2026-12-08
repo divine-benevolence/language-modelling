@@ -3,7 +3,7 @@ title: "Chapter 26 — Distributed Training"
 description: "Splitting a training run across thousands of GPUs, step by step: the collectives underneath (ring all-reduce, all-gather, reduce-scatter, all-to-all) and their costs; data parallelism and bucketed overlap; ZeRO and FSDP2 sharding; Megatron tensor and sequence parallelism; pipeline schedules from GPipe to zero-bubble and DualPipe; context parallelism with ring attention and Ulysses; expert parallelism for MoE; device meshes and 4D/5D configurations from Llama 3 and DeepSeek-V3; activation memory, MFU, failures, and training across data centres."
 related:
   - { id: chips, why: "Interconnects, NVLink domains and multi-GPU systems in hardware." }
-  - { id: training, why: "Training runs in practice." }
+  - { id: training-parallel, why: "Training runs in practice." }
   - { id: networking, why: "The networking under collective communication." }
 ---
 
