@@ -18,18 +18,27 @@
   var here = norm(LM.path);
 
   // ------------------------------------------------------------ theme
-  var themeBtn = $('#themeToggle');
-  if (themeBtn) themeBtn.addEventListener('click', function () {
-    var t = doc.getAttribute('data-theme') === 'night' ? 'paper' : 'night';
-    doc.setAttribute('data-theme', t);
-    try { localStorage.setItem('lm-theme', t); } catch (e) {}
-    document.dispatchEvent(new CustomEvent('lm:theme', { detail: t }));
-  });
+  var prefs = $('#prefs'), prefsBtn = $('#prefsOpen');
+  function setPrefs(open) { prefs.hidden = !open; prefsBtn.setAttribute('aria-expanded', String(open)); }
+  function paintTheme() { $$('.pf-themes button').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-v') === doc.getAttribute('data-theme'))); }); }
+  if (prefs && prefsBtn) {
+    prefsBtn.addEventListener('click', function (e) { e.stopPropagation(); setPrefs(prefs.hidden); });
+    document.addEventListener('click', function (e) { if (!prefs.hidden && !prefs.contains(e.target)) setPrefs(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !prefs.hidden) { setPrefs(false); prefsBtn.focus(); } });
+    $$('.pf-themes button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-v'); doc.setAttribute('data-theme', t);
+        try { localStorage.setItem('lm-theme', t); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('lm:theme', { detail: t })); paintTheme();
+      });
+    });
+    paintTheme();
+  }
 
   // -------------------------------------------------------- navigator
   var navBtn = $('#navToggle'), stream = $('#stream'), scrim = $('#scrim');
   var mobile = function () { return window.innerWidth <= 1100; };
-  if (!mobile() && store.get('lm-stream-closed', false)) document.body.classList.add('stream-closed');
+  if (!mobile() && (store.get('lm-stream-closed', false) || document.body.classList.contains('is-wide'))) document.body.classList.add('stream-closed');
   function setOpen(open) {
     if (mobile()) {
       document.body.classList.toggle('stream-open', open);
@@ -141,7 +150,7 @@
       t.parentNode.insertBefore(w, t); w.appendChild(t);
     });
     // key takeaways
-    $$('h2', content).forEach(function (h) {
+    $$('h2', content).filter(function (h) { return !h.closest('.tour, .ten'); }).forEach(function (h) {
       if (/^Key Takeaways/i.test(h.textContent)) {
         var n = h.nextElementSibling; if (n && n.tagName === 'UL') n.classList.add('takeaways');
       }
@@ -180,7 +189,7 @@
   }
 
   // ------------------------------------- KV strip, token meter, index
-  var h2s = content ? $$('h2', content) : [];
+  var h2s = content ? $$('h2', content).filter(function (h) { return !h.closest('.tour, .ten'); }) : [];
   var strip = $('#kvStrip'), tokRead = $('#tokRead');
   var totalWords = content ? (content.innerText.match(/\S+/g) || []).length : 0;
   var cells = [];

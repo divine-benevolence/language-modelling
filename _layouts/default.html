@@ -11,16 +11,20 @@
     (function () {
       var t = null;
       try { t = localStorage.getItem('lm-theme'); } catch (e) {}
-      if (t !== 'paper' && t !== 'night') {
+      if (['paper', 'night', 'sepia', 'dusk', 'blueprint', 'mint'].indexOf(t) < 0) {
         t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'night' : 'paper';
       }
       document.documentElement.setAttribute('data-theme', t);
+      try { var w = JSON.parse(localStorage.getItem('lm-warmth') || 'null'); if (w && w.v && t === 'sepia') for (var p in w.v) document.documentElement.style.setProperty(p, w.v[p]); } catch (e) {}
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=JetBrains+Mono:ital,wght@0,400..700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300..700;1,8..60,300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/themes.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/tour.css' | relative_url }}">
+  <script src="{{ '/assets/js/warmth.js' | relative_url }}" defer></script>
   <script>
     window.MathJax = {
       tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], processEscapes: true },
@@ -47,7 +51,7 @@
 {%- assign tokens = words | times: 4 | divided_by: 3 -%}
 {%- assign n_labs = content | split: 'data-lab="' | size | minus: 1 -%}
 {%- assign n_checks = content | split: 'class="check"' | size | minus: 1 -%}
-<body class="{% if is_home %}is-home{% else %}is-page{% endif %}">
+<body class="{% if is_home %}is-home{% else %}is-page{% endif %}{% if page.wide %} is-wide{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="mast" id="mast">
@@ -73,12 +77,25 @@
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <kbd>/</kbd>
       </button>
-      <button class="mast-btn theme-btn" id="themeToggle" aria-label="Switch between paper and night themes">
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      <button class="mast-btn theme-btn" id="prefsOpen" type="button" title="Appearance" aria-label="Appearance: choose a theme" aria-controls="prefs" aria-expanded="false">
+        <svg class="palette-ic" viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 3.2c-5 0-9 3.7-9 8.4 0 4.3 3.4 7.9 7.7 8.2 1.4.1 2.2-.8 2.2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7h2.2c2.9 0 5.2-2.2 5.2-5 0-3.9-4-5.4-9-5.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.6" cy="11.3" r="1.3" fill="var(--red)"/><circle cx="10.6" cy="7.4" r="1.3" fill="var(--yellow)"/><circle cx="15.4" cy="7.6" r="1.3" fill="var(--blue)"/></svg>
       </button>
     </div>
     <div class="kvstrip" id="kvStrip" aria-hidden="true"></div>
   </header>
+
+  <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+    <span class="pf-k">Theme</span>
+    <div class="pf-themes" role="radiogroup" aria-label="Theme">
+      <button type="button" role="radio" data-v="paper"><i style="background:#f3efe6;--a:#16161b;--b:#f2481a"></i>Paper</button>
+      <button type="button" role="radio" data-v="night"><i style="background:#101114;--a:#ece6d9;--b:#ff6a3d"></i>Night</button>
+      <button type="button" role="radio" data-v="sepia"><i style="background:#f1e4cb;--a:#33281a;--b:#b8441a"></i>Sepia</button>
+      <button type="button" role="radio" data-v="dusk"><i style="background:#231b30;--a:#f4e9f2;--b:#ff8f70"></i>Dusk</button>
+      <button type="button" role="radio" data-v="blueprint"><i style="background:#0f2c4f;--a:#eaf2fc;--b:#ffc857"></i>Blueprint</button>
+      <button type="button" role="radio" data-v="mint"><i style="background:#e6f1ea;--a:#12251c;--b:#d1345b"></i>Mint</button>
+    </div>
+    <div class="pf-row pf-warmth" data-warmth="lm-warmth" hidden><span class="pf-k">Warmth</span></div>
+  </div>
 
   <nav class="stream" id="stream" aria-label="Chapters">
     <div class="stream-head">
@@ -128,6 +145,7 @@
 
     <article class="content" id="content" data-n="{{ page_n }}">
       {{ content }}
+      {% include ten.html %}
       {%- include related.html %}
     </article>
 

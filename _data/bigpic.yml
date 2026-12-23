@@ -1,0 +1,76 @@
+# The Big Picture: one card per stop. h heading, p paragraphs, go links [label, page]. Drawing: assets/js/bigpic.js.
+- h: "A library"
+  p: ["A well-known language model, Llama 3.1 with 8 billion numbers, has read 15 trillion pieces of text. If you read day and night, you would need about 86,000 years for that.", "On this page we fall into the library: into one book, one sentence, one word, and on until there is nothing smaller. Then we come back out and see what the machine does with it."]
+  go: [["Introduction", 01_introduction], ["Data for language models", 09_data_for_llms]]
+- h: "A book"
+  p: ["An old story about a lighthouse. A language model plays one single game with it: cover the rest of the page and <strong>guess what comes next</strong>.", "Whoever wants to be good at this has to know spelling, people, the weather at sea, and what usually happens in stories."]
+  go: [["Introduction", 01_introduction], ["History", appendix_a_history]]
+- h: "A sentence, in pieces"
+  p: ["The computer cuts the sentence into <strong>tokens</strong>, and each has a number in a fixed list. This sentence has 10. The word “lighthouse” is number 180,069 in the list that we used.", "Common words are one piece. Rare ones are put together from several."]
+  go: [["Tokenization", appendix_b_tokenization]]
+- h: "A word, as a list"
+  p: ["The number itself says nothing. So the model looks it up in a table and gets a list of 4,096 numbers: the <strong>embedding</strong>. Every small square is one of them, blue below zero and red above.", "Words that mean similar things have similar lists. The list also gets turned a little, depending on where in the sentence the word stands."]
+  go: [["Embeddings and positions", 02_embeddings]]
+- h: "One number, sixteen switches"
+  p: ["And here is the bottom. One of the 4,096 numbers, stored in 16 bits. One says plus or minus, eight say how large it is roughly, seven say how exactly.", "The value is invented, but the switches are right for it. The whole model consists of such numbers and nothing else."]
+  go: [["Data types and precision", 19_data_types_and_precision]]
+- h: "Do we need all sixteen?"
+  p: ["Often not. With 8 bits nobody notices anything, with 4 hardly anyone. The model then shrinks from 16 to 4 gigabytes and fits on a telephone.", "The art is to round so that the mistakes cancel each other. Below 4 bits it begins to hurt."]
+  go: [["Quantization fundamentals", 20_quantization_fundamentals], ["Techniques", 21_quantization_techniques], ["Choosing", 22_quantization_benchmarks]]
+- h: "The words look at each other"
+  p: ["On the way back up, the words meet. What does “it” mean? It looks back at all the words before it and takes most from “lighthouse”. This is <strong>attention</strong>.", "Every word does it at the same time, and 32 times over, each time with a different question in mind."]
+  go: [["Attention", 04_attention_sdpa_and_mha]]
+- h: "One floor"
+  p: ["First look around, then think it over, each time adding the result to the list and never replacing it. That is one layer of a <strong>transformer</strong>.", "Looking around is between the words. Thinking it over is done by each word alone."]
+  go: [["The transformer", 03_the_transformer]]
+- h: "The tower"
+  p: ["Put 32 such floors on top of each other, with the table of words at the bottom and at the top. Together this makes 8.03 billion numbers. Most of them are in the thinking, not in the looking.", "Almost all well-known models are built like this. Read one of them, and you can read them all."]
+  go: [["Decoder-only models", 06_decoder_only_models], ["Encoders and seq2seq", 07_encoder_and_seq2seq_models], ["Model configurations", appendix_c_model_config]]
+- h: "The next word"
+  p: ["At the top there is a chance for each of the 128,256 pieces. One of them is drawn by lot. It is added to the sentence, and everything begins again from the bottom.", "That is why the same question can get two answers. How much is left to chance you can set."]
+  go: [["Sampling and speculation", 16_inference_and_sampling]]
+- h: "Notes"
+  p: ["So that it does not have to work out all the old words again, the model keeps notes on each of them: 128 kilobytes per word piece. This is the <strong>KV cache</strong>.", "It adds up. After about 123,000 pieces, a thick novel, the notes are as heavy as the model."]
+  go: [["KV cache: mechanics", 17_kv_cache_mechanics], ["KV cache: optimization", 18_kv_cache_optimization]]
+- h: "Sharing notes"
+  p: ["If each of the 32 heads kept its own notes, it would be 512 kilobytes per piece. In this model four heads share one set. That is a quarter, and the quality hardly suffers.", "Nearly every new kind of attention is an answer to this one question: how to get by with fewer notes."]
+  go: [["GQA, MQA, MLA and sparse", 05_attention_gqa_mqa_mla]]
+- h: "Ask only those who know"
+  p: ["Some models have many small thinking parts on each floor, and a porter sends each word to just a few of them. So the model can be very large and still answer quickly.", "This is called a <strong>mixture of experts</strong>."]
+  go: [["Mixture of experts", 33_mixture_of_experts]]
+- h: "What it may read"
+  p: ["Before the first lesson people sort. Rubbish goes, copies go, private things go, and what remains is mixed carefully.", "This decides more about a model than most changes to the tower."]
+  go: [["Data for language models", 09_data_for_llms], ["Mid-training", 12_mid_training]]
+- h: "The hall"
+  p: ["Reading took 1.46 million hours of work on one kind of graphics chip. A single one would have needed 167 years. So thousands of them work together, and after every step they must agree.", "How good the model becomes can be estimated beforehand from smaller ones. Those are the <strong>scaling laws</strong>."]
+  go: [["Pre-training at scale", 10_pretraining_at_scale], ["Distributed training", 26_distributed_training], ["Scaling laws", 32_scaling_laws], ["Optimizers", 11_optimizers_and_loss_functions]]
+- h: "Three schools"
+  p: ["After all the reading it can only go on writing. In the second school it sees thousands of good conversations and learns how to answer. In the third it makes its own attempts and is marked for them.", "A model learns what is rewarded. That is not always what was meant."]
+  go: [["Fine-tuning", 13_finetuning_and_adaptation], ["Alignment and RL", 15_alignment_rlhf_and_beyond]]
+- h: "Large teaches small"
+  p: ["A small model learns faster if a large one shows it not only the right word but also everything it hesitated over. And a finished model learns a new job with two thin strips of numbers beside each table.", "Both make good models cheap."]
+  go: [["Distillation", 23_knowledge_distillation], ["LoRA and variants", 14_peft_lora_and_variants]]
+- h: "The narrow door"
+  p: ["For each new word all 8 billion numbers have to go from the memory to the arithmetic. A usual graphics chip manages 3.35 terabytes a second. That gives at most 208 words a second for one reader, however fast it can calculate.", "Nearly every trick for speed is a trick for this door."]
+  go: [["GPU architecture", 24_gpu_architecture], ["CUDA and kernels", 25_cuda_and_kernel_development], ["Other accelerators", 27_asics_and_accelerators]]
+- h: "Many readers"
+  p: ["If the numbers pass through the door anyway, they can serve many conversations on the same trip. Whoever is finished gets up, and the next one sits down.", "This is how one machine serves hundreds of people. Around it there is a whole world of finished models and tools."]
+  go: [["Serving and deployment", 31_serving_and_deployment], ["Hugging Face", 28_huggingface_ecosystem], ["Inside transformers", 29_transformers_library]]
+- h: "Thinking on paper"
+  p: ["If a model may write down its steps before it answers, it makes fewer mistakes. It learned this by itself, because right results were rewarded.", "So today you can buy quality in two ways: with a larger model, or with more time to think."]
+  go: [["Reasoning models", 35_reasoning_models]]
+- h: "Books and tools"
+  p: ["A model need not know everything. It can look things up, search, and use a computer: do something, see what happened, go on.", "What makes it useful is no longer the single answer but the whole loop."]
+  go: [["Retrieval", 36_rag], ["Agents and tools", 37_agents_and_tool_use]]
+- h: "A picture is a sentence too"
+  p: ["Cut a picture into squares, and turn every square into a list of numbers. For the tower it is then nothing but a row of words. A picture of 448 by 448 dots gives, in a usual design, 256 pieces.", "Sound and film work in the same way."]
+  go: [["Multimodal models", 08_multimodal_models]]
+- h: "Other towers"
+  p: ["Looking back at everything is exact but expensive. A small notebook that is rewritten all the time is cheap but forgetful. Or you go through the same floor several times instead of building more.", "Many of the newest models mix these."]
+  go: [["State space models and hybrids", 34_ssms_and_alternatives], ["Looped transformers", looped_transformers]]
+- h: "The exam"
+  p: ["How do you know which one is better? With exams. But they wear out: soon every model gets full marks, or it has already seen the questions.", "The best test is always your own: the job you actually need it for."]
+  go: [["Evaluation and benchmarks", 30_evaluation_and_benchmarks]]
+- h: "The whole picture"
+  p: ["From a library to a bit and back again. In the middle is a tower that does the same thing over and over: look around, think it over, add it on.", "Nobody built in what a lighthouse is. It came from guessing the next word."]
+  go: [["The frontier", 38_frontier], ["The lab bench", labs]]

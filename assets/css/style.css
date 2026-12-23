@@ -578,7 +578,7 @@ mjx-container { color: var(--ink); }
 .ts-dim.heads { background: var(--pink); }
 .ts-dim.kv { background: var(--teal); }
 .ts-dim.generic { background: var(--ink-2); color: var(--paper); }
-:root[data-theme="night"] .ts-dim { color: #101114; }
+:root:is([data-theme="night"], [data-theme="dusk"], [data-theme="blueprint"]) .ts-dim { color: #101114; }
 .ts-note { font: italic .82rem var(--font-body); color: var(--ink-3); }
 
 /* figures (SVG plates kept dark in both themes, like projected slides) */
@@ -614,7 +614,7 @@ mjx-container { color: var(--ink); }
 .callout.trend .callout-title::before { content: "↗ "; }
 .callout.ponder { --c: var(--purple); background: color-mix(in srgb, var(--purple) 7%, var(--card)); border-style: dashed; }
 .callout.ponder .callout-title::before { content: "∿ "; }
-:root[data-theme="night"] .callout-title { color: #101114; }
+:root:is([data-theme="night"], [data-theme="dusk"], [data-theme="blueprint"]) .callout-title { color: #101114; }
 
 /* -------------------------------------------------------- Check Yourself */
 details.check {
@@ -667,7 +667,7 @@ details.check > p::before { content: "A — "; font: 600 .74rem var(--font-mono)
     var(--paper-2);
 }
 .lab-badge { font: 700 .6rem/1 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--paper); background: var(--verm); padding: .32rem .5rem; border-radius: 2px; }
-:root[data-theme="night"] .lab-badge { color: #101114; }
+:root:is([data-theme="night"], [data-theme="dusk"], [data-theme="blueprint"]) .lab-badge { color: #101114; }
 .lab-title { font-family: var(--font-display); font-weight: 650; font-size: 1.08rem; letter-spacing: -.01em; font-variation-settings: "SOFT" 80, "opsz" 24; }
 .lab-live { margin-left: auto; font: .64rem var(--font-mono); color: var(--ink-3); display: inline-flex; align-items: center; gap: .35rem; }
 .lab-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 25%, transparent); }
@@ -749,7 +749,7 @@ details.check > p::before { content: "A — "; font: 600 .74rem var(--font-mono)
 .bitstrip { display: flex; flex-wrap: wrap; gap: 2px; margin: .3rem 0 .2rem; }
 .bitstrip b { width: 1.25rem; height: 1.55rem; display: grid; place-items: center; font: 600 .74rem var(--font-mono); border-radius: 2px; color: #fff; }
 .bitstrip b.s { background: var(--pink); } .bitstrip b.e { background: var(--blue); } .bitstrip b.m { background: var(--green); } .bitstrip b.i { background: var(--ink-2); }
-:root[data-theme="night"] .bitstrip b { color: #101114; }
+:root:is([data-theme="night"], [data-theme="dusk"], [data-theme="blueprint"]) .bitstrip b { color: #101114; }
 .fmt-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: .2rem .8rem; align-items: center; padding: .4rem 0; border-bottom: 1px dashed var(--rule); }
 .fmt-row .fk { font: 600 .74rem var(--font-mono); }
 .fmt-row .fv { font: .74rem var(--font-mono); color: var(--ink-2); }
@@ -878,7 +878,7 @@ details.check > p::before { content: "A — "; font: 600 .74rem var(--font-mono)
   position: relative; display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; align-items: stretch;
 }
 .mm-tag { display: flex; flex-direction: column; justify-content: center; padding: .6rem .7rem; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--c); color: #fff; }
-:root[data-theme="night"] .mm-tag, .mm-block.yellow .mm-tag { color: #101114; }
+:root:is([data-theme="night"], [data-theme="dusk"], [data-theme="blueprint"]) .mm-tag, .mm-block.yellow .mm-tag { color: #101114; }
 .mm-tag b { font-family: var(--font-display); font-size: 1.6rem; line-height: 1; font-variation-settings: "SOFT" 100, "WONK" 1; }
 .mm-tag span { font: 600 .58rem/1.25 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; margin-top: .25rem; }
 .mm-body { padding: .75rem .9rem; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--card); position: relative; }
@@ -1035,3 +1035,6 @@ main.page { overflow-x: clip; }
 .loopgrid i { height: 13px; background: var(--paper-2); border-radius: 1px; }
 .loopgrid i.exit { outline: 2px solid var(--verm); outline-offset: -1px; }
 @media (max-width: 760px) { .fs-label { flex-basis: 100%; } }
+
+/* the hidden copy of a formula for screen readers must not widen the page */
+mjx-assistive-mml { max-width: 1px; }

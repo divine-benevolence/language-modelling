@@ -8,11 +8,12 @@ website: https://divine-benevolence.github.io/language-modelling/
 
 <div class="home-hero">
 <div class="hh-left">
-<div class="hh-kicker">A field guide · edition of November 2026</div>
+<div class="hh-kicker">A field guide · edition of December 2026</div>
 <h1 class="hh-title" aria-label="Language Modelling"><span class="ln ln-1">Language</span><span class="ln ln-2">Modelling</span><span class="ghost" aria-hidden="true"><span class="ln ln-1">Language</span><span class="ln ln-2">Modelling</span></span></h1>
 <p class="hh-dek">How a machine that only ever predicts the next token became the most general tool we have built — taken apart layer by layer, from the tokenizer to the training cluster, with every tensor shape written down and every number checked.</p>
 <div class="hh-cta">
-<a class="primary" href="01_introduction.html">Start at token zero →</a>
+<a class="primary" href="big_picture.html">See the Big Picture →</a>
+<a href="01_introduction.html">Start at token zero</a>
 <a href="labs.html">Open the lab bench</a>
 <a href="#the-guide-drawn-as-a-model">See the map</a>
 </div>

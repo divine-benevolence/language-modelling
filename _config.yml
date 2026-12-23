@@ -3,7 +3,7 @@ short_title: "Language Modelling"
 description: "From tokens to the frontier: a first-principles guide to how large language models are built, trained, aligned, compressed and served — updated for late 2026, with tensor shapes on every page, verified code, and 26 interactive labs."
 baseurl: "/language-modelling"
 url: "https://divine-benevolence.github.io"
-updated: "November 2026"
+updated: "December 2026"
 
 markdown: kramdown
 highlighter: rouge
@@ -45,6 +45,7 @@ exclude:
   - vendor/
   - .github/
   - PROMPT.md
+  - CLAUDE.md
   - node_modules/
 
 # Navigation. Entries with url "" are part headers; `part` is the short label shown in the
@@ -53,6 +54,7 @@ navigation:
   - title: "Home"
     url: "/"
     n: "∅"
+  - { title: "The Big Picture", url: "/big_picture", n: "✦" }
   - title: "I · Foundations"
     url: ""
   - { title: "Introduction", url: "/01_introduction", n: "01" }
@@ -118,6 +120,7 @@ navigation:
   - { title: "History of Language Modelling", url: "/appendix_a_history", n: "A" }
   - { title: "Tokenization Deep Dive", url: "/appendix_b_tokenization", n: "B" }
   - { title: "Model Config Reference", url: "/appendix_c_model_config", n: "C" }
+  - { title: "Sources & Further Reading", url: "/sources", n: "§" }
 
 defaults:
   - scope:

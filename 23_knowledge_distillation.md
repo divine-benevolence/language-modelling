@@ -63,7 +63,7 @@ teacher output:  [0.001, 0.003, 0.002, 0.85, 0.09, 0.04, …]
 2. **Soft-target loss** (match the teacher's distribution at temperature τ):
    $$\mathcal{L}_{\text{KD}} = \tau^2 \cdot \mathrm{KL}\!\left(p_T^{(\tau)} \,\|\, p_S^{(\tau)}\right)$$
 
-3. **Combined**: $\mathcal{L} = (1 - \alpha)\,\mathcal{L}_{\text{CE}} + \alpha\,\mathcal{L}_{\text{KD}}$, with α typically 0.5–1.
+3. **Combined**: $\mathcal{L} = (1 - \alpha)\,\mathcal{L}\_{\text{CE}} + \alpha\,\mathcal{L}\_{\text{KD}}$, with α typically 0.5–1.
 
 τ > 1 softens both distributions so that small probabilities contribute; the τ² factor keeps gradient magnitudes comparable as τ changes. For LLMs, τ = 1 with α near 1 is common — the teacher's raw distribution is already informative.
 

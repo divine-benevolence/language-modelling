@@ -1,0 +1,121 @@
+# Each chapter told to a ten-year-old. Shown at the end of the page by _includes/ten.html. Key: file name. a: paragraphs, t: something to try.
+big_picture:
+  a: ["A computer has read more than you could read in eighty thousand years. It did not learn it by heart like a parrot. It has learned which word fits next.", "For that it turns each word into a long list of numbers, and the lists look at each other and change. In the end it says a word. Then it starts again, for the next one."]
+  t: "Tell a story in turns, one word each. How do you know which word fits? What did you look at: only the last word, or the whole story?"
+01_introduction:
+  a: ["If someone says: once upon a …, you know how it goes on. A language model plays exactly this game, all the time, with every text there is.", "If you play it really well, you must know a lot: what words mean, who is who in a story, and even a little arithmetic. Everything else comes from this one game."]
+  t: "Read half a sentence from a book to someone and let them guess the next word. When is it easy, and when is it impossible?"
+02_embeddings:
+  a: ["Imagine a huge room in which every word has its place. Cat stands near dog, and Monday near Tuesday. If you know the place, you know a lot about the word.", "The computer writes such a place down as a list of numbers. And because the order in a sentence matters, it turns the list a little, depending on where the word stands."]
+  t: "Write ten words on notes and lay them on the table so that similar words lie close together. Where do you put ice?"
+03_the_transformer:
+  a: ["A sentence takes the lift through a tower. On every floor the words first look at each other, then each thinks a moment on its own. They write what they found on their note.", "Nothing is ever wiped off the note, only added. At the top it says what comes next."]
+  t: "Pass a drawing round in a circle. Everyone may add something, but nobody may rub anything out. How does the picture change?"
+04_attention_sdpa_and_mha:
+  a: ["In “the dog barked because it was hungry”, who is it? You look back, and your eyes stop at the dog.", "The computer does this for every word at once. Each word asks a question, every earlier word shows a sign, and where question and sign fit well, it listens most."]
+  t: "Take a sentence with the word it and draw an arrow to the word that is meant. Can you make a sentence where it is not clear?"
+05_attention_gqa_mqa_mla:
+  a: ["If in a class of thirty-two every child writes down everything, you get thirty-two full notebooks. If four share one, eight are enough, and hardly anyone misses anything.", "It is the notebooks that make big models slow. So people look for clever ways to share them or to write in a shorter way."]
+  t: "Watch a short film with three others. Once everyone takes notes, once only one of you. What did you miss with one notebook?"
+06_decoder_only_models:
+  a: ["The most famous language models are built almost alike, like cars: four wheels, an engine, a steering wheel. They differ in how large they are, what they have read, and how they were brought up.", "So if you understand one, you nearly understand them all."]
+  t: "Compare two bicycles in your street. What is exactly the same? What are the three real differences?"
+07_encoder_and_seq2seq_models:
+  a: ["If you write a story, you must not know the end yet. But if you sort letters into boxes, you may read the whole letter first.", "There are models for both. One kind always looks only back and writes. The other reads everything at once and understands it better, but it cannot write."]
+  t: "Cover the second half of a sentence and guess a missing word in the middle. Then uncover it and guess again. How much did the end help?"
+08_multimodal_models:
+  a: ["Cut a picture into small squares and lay them in a row. Now it looks almost like a sentence. That is how a language model can read a picture.", "It works with sounds too: cut them into tiny pieces, one after the other. For the model everything is a row of pieces."]
+  t: "Cut a postcard into sixteen squares and lay them in one long row. Can someone else still say what was on it?"
+09_data_for_llms:
+  a: ["What you eat becomes part of you. What a model reads becomes part of it. That is why people sort: out go the rubbish, the tenth copy of the same page, and things that are private.", "In the end, only a small part of the internet is left. That part decides more than any clever trick."]
+  t: "Collect twenty pieces of text you see today: signs, adverts, messages, a book. Which ones would you give someone who is learning to read?"
+10_pretraining_at_scale:
+  a: ["Thousands of computers read for weeks, day and night, and guess the next word each time. After each round they agree on what they learned.", "All the time something breaks. So they often make a copy, like saving in a video game. Then they need not start again from the beginning."]
+  t: "Copy a page with three friends, everyone a part, and put it together. What went wrong at the seams?"
+11_optimizers_and_loss_functions:
+  a: ["If you want to go down a mountain in fog, you feel with your foot where it goes down, and take a step. If you were walking well, you keep a bit of the swing.", "A model learns like that. One rule says how high up it is. The other says how big the next step is and in which direction."]
+  t: "Let someone blindfolded find the lowest point of a hilly blanket with one finger. What helps more: big or small steps?"
+12_mid_training:
+  a: ["After years of reading everything, there comes a last school year. Now you read only the best books, practise long texts, and look at a few of the jobs you will do later.", "It is short, but it counts a lot, because one remembers best what came last."]
+  t: "Read a list of fifteen words to someone and let them repeat it. Which ones do they remember best: from the beginning, the middle or the end?"
+13_finetuning_and_adaptation:
+  a: ["Someone has read the whole library, but if you ask them the time, they tell you a story about clocks. They still have to learn how a conversation works.", "So you show them some thousand good conversations. They do not learn new facts from it, but how to answer."]
+  t: "Write three good answers to: how do I make tea? Give them to someone and let them answer how to make soup. What did they copy from you?"
+14_peft_lora_and_variants:
+  a: ["If you want to change something in a thick book, you need not print it again. You stick a small note in it. The book stays as it was, and the note can be taken out again.", "You can teach a big model a new job with such notes. They are tiny, and one book can have many of them."]
+  t: "Change a recipe with one small sticky note so that it turns into something new. How few words are enough?"
+15_alignment_rlhf_and_beyond:
+  a: ["If a dog gets a treat each time it gives you its paw, it soon gives it all the time, even if you want to sleep. It has learned what brings treats, not what you want.", "It is the same with models. You reward good answers. The hard part is to reward exactly what you mean."]
+  t: "Reward someone with a point for each tidied thing. Do they perhaps tidy one thing ten times? How could you make a better rule?"
+16_inference_and_sampling:
+  a: ["The model never says just one word. It says: with this chance broken, with that chance night. Then it rolls the dice.", "If it always takes the most likely word, it becomes boring. If it rolls too wildly, it becomes nonsense. And an assistant can run ahead and guess a few words, and the big one only nods."]
+  t: "Write a sentence with a gap and six words that fit. Roll a die for it. Which of them makes the best story?"
+17_kv_cache_mechanics:
+  a: ["If you had to read the whole book again from the start for every new page, you would never get finished. So you take notes and only read the new page.", "The model does so too. It is much faster. But the notes get longer and longer, and at some point they weigh more than the model itself."]
+  t: "Read a chapter and write down five words for each page. Can you tell the story from your notes alone?"
+18_kv_cache_optimization:
+  a: ["Your desk is full of notes. What do you do? You write smaller, you throw away what is not needed, you put some in a drawer, or you share with someone who has read the same book.", "Big computers do exactly these four things, a million times a day."]
+  t: "Tidy your desk with only these four rules: smaller, away, drawer, share. Which one made the most room?"
+19_data_types_and_precision:
+  a: ["You can say: there are about a hundred people here. Or: there are 103. For the second you need more digits. Often about a hundred is good enough.", "Computers can save digits too. With fewer, everything is smaller and quicker. You only have to know where it matters."]
+  t: "Describe your way to school with numbers that have only one digit that is not zero. Can someone still follow it?"
+20_quantization_fundamentals:
+  a: ["If you have only sixteen crayons, you take for each colour the one that is closest. The picture still looks good.", "It gets hard if one single colour is very bright. Then you need one crayon just for it, and the others must share what is left. These bright ones are the real problem."]
+  t: "Copy a colourful photo with five crayons only. Which colours did you choose, and which one do you miss most?"
+21_quantization_techniques:
+  a: ["If you round everything on a shopping list down, you have too little money at the till. If you round one up and the next one down, it comes out right.", "Clever rounding does not look at each number, but at what comes out in the end. If one goes wrong, the next ones make up for it."]
+  t: "Add up ten prices in your head, rounded to whole coins. Once simply, once so that the mistakes cancel out. Who gets closer?"
+22_quantization_benchmarks:
+  a: ["If you make a picture smaller, at first nobody notices. Then the hair gets blurred. Then you no longer recognise the face.", "With models it is similar. Half as big: no difference. A quarter: hardly any. Smaller still, and you pay for it, most of all with hard puzzles."]
+  t: "Take a photo and make it half as big again and again. At which size do you no longer recognise who it is?"
+23_knowledge_distillation:
+  a: ["A good teacher does not only say right or wrong. They say: that is a cat, but I understand why you thought of a fox. From this you learn more.", "A small model learns from a large one in this way: not only the answer, but also all its doubts."]
+  t: "Let someone guess animals from riddles. Once say only yes or no, once say how close they are. How many tries do they need each time?"
+24_gpu_architecture:
+  a: ["In a kitchen there are a thousand cooks, but only one small door to the pantry. The cooks are quick. Mostly they stand around and wait for vegetables.", "A graphics chip is like this kitchen. To make it fast, you need not hire more cooks, but bring more through the door each time."]
+  t: "Build a tower of bricks. One builds, one brings a single brick each time from the next room. Then try with a whole box. What made you faster?"
+25_cuda_and_kernel_development:
+  a: ["If you need flour, sugar and eggs, you go to the cellar once and take it all, not three times. And you put it where you can reach it.", "Programs for graphics chips are written like that. The calculating is easy. The art is in the fetching."]
+  t: "Lay the table for four with as few walks as possible. How many did you need, and how many the first time?"
+26_distributed_training:
+  a: ["If a puzzle is too large for one, you share it. Everyone does a corner, or one sorts the edges while another one does the sky. But you have to talk, and talking takes time.", "With thousands of computers it is the same. The most important question is: who has to talk with whom, and how often?"]
+  t: "Do a puzzle with two others. Once everyone may talk, once nobody. What was quicker, and where did you get stuck?"
+27_asics_and_accelerators:
+  a: ["A pocket knife can do everything a bit. A bread knife can only cut bread, but really well. Some companies build computers that are like a bread knife.", "Each of them makes a bet on what will be scarce: calculating, fetching, or space. Nobody knows for sure who is right."]
+  t: "Look for three tools in the kitchen that can do only one thing. What could they be replaced with? What would be worse then?"
+28_huggingface_ecosystem:
+  a: ["Imagine a library where you can borrow not only books but also ready-made robots, with instructions. And if you improve one, you can put it back on the shelf for the others.", "There is such a place for language models. Because of it, nobody has to begin from nothing."]
+  t: "Start a swap shelf with friends for things you made yourselves. What must be written on the label so that others can use them?"
+29_transformers_library:
+  a: ["A building kit has a sheet that says: 32 floors, 4,096 wide, this sort of window. If you know the kit, you can build the house from this one sheet.", "This is how a program builds almost any language model: it reads the sheet and takes the right pieces from the box."]
+  t: "Write a plan for a brick house in five numbers and give it to someone. Does their house look like yours?"
+30_evaluation_and_benchmarks:
+  a: ["If you know the questions beforehand, a test does not show what you can do. And if everybody gets full marks, it no longer shows who is better.", "So people keep thinking up new exams for language models. The best one is always: does it help me with what I need?"]
+  t: "Think up five questions that show whether someone really knows your hobby, and not only the words. Try them out."
+31_serving_and_deployment:
+  a: ["A ski lift does not wait until everybody has arrived. Whoever comes sits down on the next free chair, and whoever is at the top gets off.", "A server lets many people talk to one model in the same way. If all chairs are full, it pays off. If the queue gets too long, people get cross."]
+  t: "Play lift: three chairs, ten people, each one wants to ride for a different time. What rule makes the queue shortest?"
+32_scaling_laws:
+  a: ["If you practise ten times as long, you get a bit better. If you practise ten times as long again, a bit better again. You can almost draw it with a ruler.", "It is astonishing: before you spend a lot of money on a big model, you can work out from small ones how good it will be."]
+  t: "Practise throwing at a bin: 10 throws, then 20, then 40. Count the hits out of ten each time and draw them. Can you guess the next one?"
+33_mixture_of_experts:
+  a: ["In a hospital there are many doctors, but you do not see all of them. Someone at the door looks at you and sends you to two who fit.", "Some models work like that. They know a great deal, because many experts live in them. But for each word only a few have to get up."]
+  t: "Write down what each person in your family knows best. Now think up five questions. Who should be asked? Is somebody always asked?"
+34_ssms_and_alternatives:
+  a: ["You can listen to a story and keep only a short summary in your head. That is quick, but sometimes you forget a name. Or you keep the whole book open. That takes a lot of room.", "The newest models mix both: mostly they use the summary, and now and then they look in the book."]
+  t: "Listen to a story and keep only one sentence in your head, which you change as it goes on. Which question can you no longer answer?"
+looped_transformers:
+  a: ["Instead of a tower with many different floors you can also build a staircase that goes round in a circle. You go over the same steps again and again, until you are done.", "With easy questions you go round once, with hard ones more often. The house stays small, and still you can go far."]
+  t: "Polish a sentence: read it, make it better, read it again, make it better. After how many rounds does it no longer change?"
+35_reasoning_models:
+  a: ["If someone asks you 17 times 24, you do not say it at once. You write it down, step by step, and check it at the end.", "Models have learned to do this too. They were rewarded when the result was right. They found out themselves that it helps to write a lot on scrap paper."]
+  t: "Do a hard sum in your head, then one on paper. How often were you right each time? What did you write down?"
+36_rag:
+  a: ["In an open-book test you need not know everything. But you must find the right page quickly. If you have the wrong page open, even the cleverest answer is of no use.", "Models can look things up as well. Then they say where they found it, and you can check."]
+  t: "Think up a question about a thick book. How do you find the page fastest: the contents, the index, or leafing through?"
+37_agents_and_tool_use:
+  a: ["If you tell someone: bake a cake, they do not give you a sentence, they do something. They look in the fridge, notice that eggs are missing, go to the shop, and try again.", "A model can do this too if you give it hands: do something, look what happened, think, go on. The difficult part is not to get lost on the way."]
+  t: "Let someone guide you through a small job by radio. They may only give one order at a time, and you say what you see. Where did it get stuck?"
+38_frontier:
+  a: ["Today's models can write, calculate and program. But what they learned yesterday they have forgotten today, and sometimes they claim things that are not true. It also takes a lot of electricity.", "Nobody knows exactly how it goes on. That is why it is exciting to understand how they work."]
+  t: "Write down three things that you can do and that a computer cannot. Put the note away and read it again in a year."
