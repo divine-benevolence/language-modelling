@@ -151,10 +151,10 @@ So a 7B model cannot be fully trained with AdamW on a single 80 GB GPU, and a 70
 
 The standard choice for LLM training. AdamW (Loshchilov & Hutter, 2017) decouples weight decay from the gradient update:
 
-**Adam** (incorrect weight decay): `θ_t = θ_{t-1} - η (m̂/√v̂ + λθ_{t-1})`  
-**AdamW** (correct weight decay): `θ_t = (1 - ηλ)θ_{t-1} - η · m̂/√v̂`
+**Adam + L2** (decay goes through the optimizer): `g_t ← g_t + λθ_{t-1}`, then the usual `θ_t = θ_{t-1} - η · m̂/√v̂`  
+**AdamW** (decoupled weight decay): `θ_t = (1 - ηλ)θ_{t-1} - η · m̂/√v̂`
 
-The difference: in AdamW, weight decay is applied directly to weights, not scaled by the adaptive learning rate. This gives more consistent regularisation.
+The difference: with L2 the decay term is part of the gradient, so it is divided by √v̂ like everything else, and weights with large gradients are decayed *less*. AdamW shrinks every weight by the same factor, whatever its gradient history.
 
 **Typical settings for LLM training**:
 - `lr = 1e-4` to `3e-4` (pre-training); `lr = 2e-5` to `2e-4` (fine-tuning)

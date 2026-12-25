@@ -136,7 +136,7 @@ With GQA or an explicit `head_dim`, use $H_{KV} \cdot d_{\text{head}}$ instead o
 **Pitfalls:**
 - `hidden_size` does **not** by itself determine head shapes — see [`head_dim`](#head_dim) below.
 - Tensor parallelism splits `hidden_size` across GPUs. With `tp=8` and `hidden_size=4096`, each shard sees only 512 channels. Kernels that hard-code `4096` will break.
-- When `hidden_size` is not a power of 2 (common in older encoder-only models like BERT-large: 1024), certain CUDA primitives that require power-of-2 tile sizes need guard branches.
+- When `hidden_size` is not a power of 2 (BERT-base: 768, Qwen2.5-7B: 3,584), certain CUDA primitives that require power-of-2 tile sizes need guard branches.
 
 ---
 
@@ -171,7 +171,7 @@ $$Q \in \mathbb{R}^{B \times H_Q \times T \times d_{\text{head}}}$$
 
 **Pitfalls:**
 - This is the **query head count**, not the KV head count (see `num_key_value_heads`). The KV cache is sized by the latter, not `num_attention_heads`.
-- In tensor-parallel setups, `num_attention_heads` must be divisible by `tp_degree`. A head count such as `num_attention_heads=28` (Qwen2.5-7B) means `tp=4` is allowed but `tp=3` or `tp=7` is not. Always check divisibility before planning a TP configuration.
+- In tensor-parallel setups, `num_attention_heads` must be divisible by `tp_degree`. A head count such as `num_attention_heads=28` (Qwen2.5-7B) means `tp=4` is allowed but `tp=3` or `tp=8` is not (and `tp=7` splits the 28 query heads but not the 4 KV heads). Always check divisibility before planning a TP configuration.
 - Do **not** use `num_attention_heads` alone to compute `head_dim`. See the dedicated section.
 
 ---
@@ -337,7 +337,7 @@ The maximum sequence length the model **was trained** to handle. Sets the size o
 
 **Pitfalls:**
 - This is a **training-time** parameter. At inference you can often go beyond it using RoPE scaling tricks (see `rope_scaling`), but without adjustments, attention scores degrade beyond this length.
-- For RoPE models, exceeding `max_position_embeddings` without `rope_scaling` causes positions to wrap (the sinusoidal frequencies were only ever computed for positions 0 → max-1). In practice, perplexity spikes sharply.
+- For RoPE models, exceeding `max_position_embeddings` without `rope_scaling` rotates the slow frequency pairs to angles the model never saw in training, and perplexity spikes sharply. Positions do not wrap; a kernel that indexes a pre-computed cos/sin table of `max_position_embeddings` rows will read out of bounds.
 - Many models advertise a context window larger than their training context via `rope_scaling`. Always check **both** fields.
 
 ---
@@ -476,7 +476,7 @@ Whether the FFN projections (gate, up, down) include bias. Almost always `false`
 
 **Pitfalls:**
 - Same as `attention_bias` — missing a bias addition shifts outputs.
-- Phi-3 includes biases in QKV but not FFN (`attention_bias=false` in some versions). Always check the config, never assume.
+- Qwen2 and Qwen2.5 have biases on Q, K and V but not on the output projection or the FFN, and the config does not say so; Qwen3 dropped them. Always check the modeling code, never assume.
 
 ---
 

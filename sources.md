@@ -8,7 +8,7 @@ wide: true
 
 # Sources & Further Reading
 
-<p class="src-dek">Everything this guide stands on: 350 sources from the reference tables of the chapters, and the software that made the site. The numbers at the end of a line are the chapters that use the source; their tables say what for.</p>
+<p class="src-dek">Everything this guide stands on: 353 sources from the reference tables of the chapters, and the software that made the site. The numbers at the end of a line are the chapters that use the source; their tables say what for.</p>
 
 <!-- Written by tools/build_sources.py. Do not edit: change the References table of a chapter or tools/sources_extra.yml. -->
 
@@ -287,7 +287,7 @@ wide: true
 
 ## Code and models
 
-33 entries. Repositories and model pages.
+34 entries. Repositories and model pages.
 
 - **Fixing Gradient Accumulation**, Hugging Face, 2024. [huggingface.co/blog/gradient_accumulation](https://huggingface.co/blog/gradient_accumulation) · chapter [10](10_pretraining_at_scale.md)
 - **Llama 3.1 model card**, Meta AI, 2024. [github.com/meta-llama/llama-models](https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md) · chapter [10](10_pretraining_at_scale.md)
@@ -305,6 +305,7 @@ wide: true
 - **TRL documentation: SFTTrainer**, Hugging Face, 2025. [huggingface.co/docs/trl/sft_trainer](https://huggingface.co/docs/trl/sft_trainer) · chapter [13](13_finetuning_and_adaptation.md)
 - **DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence**, DeepSeek-AI, 2026. [huggingface.co/deepseek-ai/DeepSeek-V4-Pro](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) · chapter [5](05_attention_gqa_mqa_mla.md)
 - **Kimi K3**, Moonshot AI, 2026. [github.com/MoonshotAI/Kimi-K3](https://github.com/MoonshotAI/Kimi-K3) · chapter [6](06_decoder_only_models.md)
+- **Mistral Large 4 in transformers**, Mistral AI and Hugging Face, 2026. [github.com/huggingface/transformers](https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/mistral_large4.md) · chapter [6](06_decoder_only_models.md)
 - **DeepSeek-V3 config.json**, DeepSeek. [huggingface.co/deepseek-ai/DeepSeek-V3](https://huggingface.co/deepseek-ai/DeepSeek-V3) · chapter [C](appendix_c_model_config.md)
 - **Hub documentation**, Hugging Face. [huggingface.co/docs/hub](https://huggingface.co/docs/hub) · chapter [28](28_huggingface_ecosystem.md)
 - **Hugging Face tokenizers**, Hugging Face. [github.com/huggingface/tokenizers](https://github.com/huggingface/tokenizers) · chapter [B](appendix_b_tokenization.md)
@@ -344,7 +345,7 @@ wide: true
 
 ## Articles, courses and other pages
 
-35 entries.
+37 entries.
 
 - **Recurrent neural network based language model**, Mikolov et al., 2010. [isca-archive.org](https://www.isca-archive.org/interspeech_2010/mikolov10_interspeech.html) · chapter [A](appendix_a_history.md)
 - **Japanese and Korean Voice Search (WordPiece)**, Schuster & Nakajima, 2012. [research.google](https://research.google/pubs/japanese-and-korean-voice-search/) · chapter [B](appendix_b_tokenization.md)
@@ -379,7 +380,9 @@ wide: true
 - **Chips guide: accelerator atlas and Chapters 16, 21, 27**, divine-benevolence, 2026. [divine-benevolence.github.io/chips/atlas.html](https://divine-benevolence.github.io/chips/atlas.html) · chapter [27](27_asics_and_accelerators.md)
 - **Gemma 4 announcement**, Google, 2026. [blog.google](https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/) · chapter [6](06_decoder_only_models.md)
 - **Maia 200: The AI accelerator built for inference**, Microsoft, 2026. [blogs.microsoft.com](https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/) · chapter [27](27_asics_and_accelerators.md)
+- **Muse Spark Open: Meta's open weights and their licence**, noze, 2026. [noze.it/en/insights](https://www.noze.it/en/insights/muse-spark-open-meta-open-weights/) · chapter [6](06_decoder_only_models.md)
 - **Qwen3.5: Towards Native Multimodal Agents**, Qwen Team, 2026. [simonwillison.net/2026/Feb/17/qwen35](https://simonwillison.net/2026/Feb/17/qwen35/) · chapter [6](06_decoder_only_models.md)
+- **Qwen4-35B-A3B open weights**, Pandaily, 2026. [pandaily.com](https://pandaily.com/qwen4-35b-a3b-open-weights) · chapter [6](06_decoder_only_models.md)
 - **With Muse Spark, Meta pivots away from open weights**, DeepLearning.AI, 2026. [deeplearning.ai/the-batch](https://www.deeplearning.ai/the-batch/with-muse-spark-meta-pivots-away-from-its-open-weights-llama-strategy) · chapter [6](06_decoder_only_models.md)
 
 ## Software that made this site

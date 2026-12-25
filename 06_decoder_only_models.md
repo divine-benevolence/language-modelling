@@ -141,7 +141,7 @@ Llama (Meta, 2023–2025) was the most influential open-weight family of its era
 | Llama 4 Scout | 109B (17B active) | 48 | 5120 | 40/8 | 128 | MoE, 16 experts | 10M (claimed) | 202,048 |
 | Llama 4 Maverick | 400B (17B active) | 48 | 5120 | 40/8 | 128 | MoE, 128 experts | 1M | 202,048 |
 
-The evolution in one line: MHA → GQA, 32K → 128K → 202K vocabulary, 2K → 128K context, then dense → MoE with interleaved RoPE/NoPE layers in Llama 4 (April 2025). Llama 4 was received coolly next to DeepSeek and Qwen, and in April 2026 Meta's new superintelligence lab shipped **Muse Spark** as a closed model; as of late 2026 Meta has said it intends to keep releasing some open weights, but no Llama 5 has shipped.
+The evolution in one line: MHA → GQA, 32K → 128K → 202K vocabulary, 2K → 128K context, then dense → MoE with interleaved RoPE/NoPE layers in Llama 4 (April 2025). Llama 4 was received coolly next to DeepSeek and Qwen, and in April 2026 Meta's new superintelligence lab shipped **Muse Spark** as a closed model. Open weights came back under the new name: **Muse Glimmer**, a dense 30B, in August and **Muse Spark Open** in October. No Llama 5 has shipped.
 
 ## The Open-Weight Landscape (late 2026)
 
@@ -150,13 +150,13 @@ Leadership in open weights moved decisively to Chinese labs during 2025, with Go
 | Family (lab) | Latest open flagship | Total / active params | Notable architecture | Licence |
 |---|---|---|---|---|
 | **DeepSeek** | DeepSeek-V4-Pro / V4-Flash (Apr 2026) | 1.6T / 49B; 284B / 13B | MoE, compressed sparse attention, hyper-connections, MTP, 1M context | MIT |
-| **Qwen** (Alibaba) | Qwen3.5-397B-A17B (Feb 2026); Qwen3.6-35B-A3B and 27B (Apr 2026) | 397B / 17B | 3:1 Gated DeltaNet : gated attention hybrid, 512 experts, 262K context | Apache 2.0 |
+| **Qwen** (Alibaba) | Qwen3.5-397B-A17B (Feb 2026); Qwen3.6-35B-A3B and 27B (Apr 2026); Qwen4-35B-A3B (Dec 2026) | 397B / 17B (3.5) | 3:1 Gated DeltaNet : gated attention hybrid, 512 experts, 262K context; Qwen4 adds sparse attention and lookup tables of 20B parameters | Apache 2.0 |
 | **Kimi** (Moonshot) | Kimi K3 (Jul 2026) | 2.8T / ~104B | MoE (16 of 896 experts), Kimi Delta Attention + gated MLA hybrid, 1M context | Custom |
 | **GLM** (Zhipu) | GLM-5 (Feb 2026) and point releases | 744B / 40B | MoE, DeepSeek Sparse Attention | MIT |
 | **Gemma** (Google) | Gemma 4 (Apr 2026): E2B, E4B, 26B MoE, 31B dense | 26B / 3.8B (MoE) | Natively multimodal; up to 256K context | Apache 2.0 |
 | **gpt-oss** (OpenAI) | gpt-oss-120b / 20b (Aug 2025) | 117B / 5.1B; 21B / 3.6B | MoE, alternating windowed/full attention, sinks, MXFP4 weights | Apache 2.0 |
-| **Mistral** | Mistral Large 3; Ministral 3 (Dec 2025) | 675B / 41B | MoE, multimodal, 256K context | Apache 2.0 |
-| **Llama** (Meta) | Llama 4 Scout / Maverick (Apr 2025) | 109B–400B / 17B | MoE, iRoPE | Llama licence |
+| **Mistral** | Mistral Large 4 (Oct 2026); Mistral Large 3 and Ministral 3 (Dec 2025) | ~1.05T / 55B (Large 4); 675B / 41B (Large 3) | MoE; Large 4 adds sparse attention and 1M context | Large 4: see its card; Large 3: Apache 2.0 |
+| **Meta** | Muse Spark Open (Oct 2026); Muse Glimmer (Aug 2026); Llama 4 Scout / Maverick (Apr 2025) | 822B / 44B; 30B dense; 109B–400B / 17B | MoE with 256 experts, 1M context; dense with windowed layers; MoE, iRoPE | Muse licence; Apache 2.0; Llama licence |
 | **OLMo** (Ai2) | OLMo 3 (Nov 2025) | 7B, 32B dense | Fully open: data, code, checkpoints | Apache 2.0 |
 | **Nemotron** (NVIDIA) | Nemotron 3 family (Dec 2025 →) | various | Mamba-Transformer hybrid MoE | NVIDIA open licence |
 
@@ -183,7 +183,7 @@ Closed labs disclose little architecture, but their release cadence sets the bar
 | **Anthropic** | Claude 5 family (2026): Fable, Opus, Sonnet, Haiku tiers | Hybrid reasoning with adjustable effort; long-horizon agentic coding and computer use |
 | **Google DeepMind** | Gemini 3 (Nov 2025) → Gemini 3.5 series (2026) | Natively multimodal, long context, Deep Think parallel reasoning mode |
 | **xAI** | Grok 4 series (2025 →) | Large-scale RL; real-time search integration |
-| **Meta** | Muse Spark (Apr 2026) | Meta Superintelligence Labs' first model; closed |
+| **Meta** | Muse Spark (Apr 2026) | Meta Superintelligence Labs' first model; closed at launch, an open version followed in October |
 
 These names will be stale within months; the architectural lessons in this guide will not.
 
@@ -304,6 +304,9 @@ On the first call (**prefill**) the whole prompt is processed at once; afterward
 | gpt-oss model card | OpenAI, 2025 | [openai.com/index/gpt-oss-model-card](https://openai.com/index/gpt-oss-model-card/) | gpt-oss architecture |
 | Introducing Mistral 3 | Mistral AI, 2025 | [mistral.ai/news/mistral-3](https://mistral.ai/news/mistral-3) | Mistral Large 3 |
 | With Muse Spark, Meta pivots away from open weights | DeepLearning.AI, 2026 | [deeplearning.ai/the-batch](https://www.deeplearning.ai/the-batch/with-muse-spark-meta-pivots-away-from-its-open-weights-llama-strategy) | Meta's 2026 strategy change |
+| Muse Spark Open: Meta's open weights and their licence | noze, 2026 | [noze.it/en/insights](https://www.noze.it/en/insights/muse-spark-open-meta-open-weights/) | Muse Spark Open |
+| Mistral Large 4 in transformers | Mistral AI and Hugging Face, 2026 | [github.com/huggingface/transformers](https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/mistral_large4.md) | Mistral Large 4 architecture |
+| Qwen4-35B-A3B open weights | Pandaily, 2026 | [pandaily.com](https://pandaily.com/qwen4-35b-a3b-open-weights) | Qwen4 release |
 
 ---
 

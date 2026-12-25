@@ -185,7 +185,7 @@ Each halving of bits roughly doubles peak tensor throughput and halves bytes mov
 
 <div class="callout ponder">
 <span class="callout-title">Ponder</span>
-<p>FP4 E2M1 has only fifteen distinct non-zero magnitudes per sign, yet NVFP4 models lose little accuracy. What does that say about how much information each individual weight carries — and where is the information actually stored: in the elements, in the scales, or in the pattern across them?</p>
+<p>FP4 E2M1 has only seven non-zero magnitudes per sign (0.5, 1, 1.5, 2, 3, 4 and 6), yet NVFP4 models lose little accuracy. What does that say about how much information each individual weight carries — and where is the information actually stored: in the elements, in the scales, or in the pattern across them?</p>
 </div>
 
 ## Key Takeaways

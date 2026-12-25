@@ -136,7 +136,7 @@ Dense peak throughput (no 2:4-sparsity bonus — vendors often quote sparse figu
 | H200 SXM | 2024 | 141 GB HBM3e | 4.8 TB/s | 989 | 1,979 | — | NVLink 900 GB/s |
 | B200 (HGX) | 2024 | 180 GB HBM3e | 8.0 TB/s | 2,250 | 4,500 | 9,000 | NVLink 1.8 TB/s |
 | B300 (Blackwell Ultra) | 2025 | 288 GB HBM3e | 8.0 TB/s | 2,250 | 4,500 | 15,000 | NVLink 1.8 TB/s |
-| Rubin (VR200) | 2026, ramping | 288 GB HBM4 | 22 TB/s | — | — | 35,000 | NVLink 3.6 TB/s |
+| Rubin (VR200) | 2026, ramping | 288 GB HBM4 | 19.2 TB/s | — | — | 35,000 | NVLink 3.0 TB/s |
 | AMD MI300X | 2023 | 192 GB HBM3 | 5.3 TB/s | 1,307 | 2,615 | — | Infinity Fabric 896 GB/s |
 | AMD MI355X | 2025 | 288 GB HBM3e | 8.0 TB/s | 2,500 | 5,000 | 10,000 | 1,075 GB/s |
 | Google TPU v7 Ironwood | 2025 | 192 GB HBM3e | 7.37 TB/s | 2,307 | 4,614 | — | ICI 1.2 TB/s |
