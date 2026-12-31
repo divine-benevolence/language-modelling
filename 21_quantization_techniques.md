@@ -36,6 +36,14 @@ Chapter 20 showed why naive rounding fails: outliers inflate scales, and every b
 
 ## Weight-Only Quantization
 
+<details class="walk" id="walk-gptq" data-walk="llmq/gptq"><summary>GPTQ: round one column, let the others absorb the error</summary></details>
+
+<details class="walk" id="walk-awq" data-walk="llmq/awq"><summary>AWQ: scale up the columns that see large activations</summary></details>
+
+<details class="walk" id="walk-hqq" data-walk="llmq/hqq"><summary>HQQ: a robust fit without calibration data</summary></details>
+
+<details class="walk" id="walk-gguf" data-walk="llmq/gguf"><summary>GGUF Q4_K: scales that are quantized themselves</summary></details>
+
 ### GPTQ (Frantar et al., 2022)
 
 GPTQ quantizes one layer at a time, minimising the error of the layer's *output* on calibration inputs, $\lVert WX - \hat{W}X \rVert^2$. It quantizes columns in order and, after each one, adjusts the not-yet-quantized columns to cancel the error just introduced, using the inverse Hessian $H = 2XX^\top$ of that objective (the Optimal Brain Quantization update, made fast with lazy batched updates and a Cholesky factorisation).
@@ -150,6 +158,10 @@ model.get_memory_footprint()   # ≈ 5.7e9 bytes: NF4 linear layers + BF16 embed
 
 ## Weight + Activation Quantization
 
+<details class="walk" id="walk-smooth" data-walk="llmq/smooth"><summary>SmoothQuant: move the difficulty from activations to weights</summary></details>
+
+<details class="walk" id="walk-quarot" data-walk="llmq/quarot"><summary>QuaRot: rotate the hidden states so that no channel stands out</summary></details>
+
 ### FP8 (W8A8)
 
 On Hopper and newer GPUs, FP8 is the near-lossless default for datacenter serving: weights per-channel (or per-block) E4M3, activations per-token E4M3 computed on the fly ("dynamic"), FP32 accumulation. No calibration is needed for dynamic activation scales; static scales need a few hundred samples. Many labs now publish FP8 checkpoints themselves (DeepSeek-V3/R1 shipped natively in FP8).
@@ -199,6 +211,8 @@ QServe (Lin et al., 2024) co-designs a W4A8KV4 scheme ("QoQ") and serving kernel
 Blackwell-class GPUs execute 4-bit floating-point matmuls natively, with block scales ([Chapter 19](./19_data_types_and_precision.md)). PTQ to NVFP4 with ModelOpt or LLM Compressor keeps quality close to FP8 for many large models — NVIDIA publishes NVFP4 checkpoints of DeepSeek-R1, Llama and Qwen — and gives roughly 2× FP8's peak throughput. gpt-oss shipped its MoE weights in MXFP4 so that the 120B model fits in one 80 GB GPU.
 
 ## Trained with Quantization
+
+<details class="walk" id="walk-bitnet" data-walk="qat/bitnet"><summary>BitNet b1.58: weights of −1, 0 and +1</summary></details>
 
 ### QAT Checkpoints
 

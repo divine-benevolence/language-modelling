@@ -113,6 +113,10 @@ The hidden dimension stays constant at d_model through all transformer blocks. O
   <figcaption>Complete decoder-only transformer block with tensor shapes and model scale reference (Llama family)</figcaption>
 </div>
 
+<details class="walk" id="walk-norm" data-walk="lm/norm"><summary>LayerNorm, RMSNorm and BatchNorm: over which numbers is the mean taken?</summary></details>
+
+<details class="walk" id="walk-mha" data-walk="lm/mha"><summary>Multi-head attention: split, attend, join</summary></details>
+
 ### Residual Connections
 
 Every sub-layer (attention and FFN) uses a **residual (skip) connection**: the input to the sub-layer is added to its output. This enables gradient flow through deep networks and lets each layer learn a *delta* rather than a full transformation:

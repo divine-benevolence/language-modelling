@@ -47,6 +47,8 @@ This simple objective, scaled to tens of trillions of tokens, produces the base 
 
 Teacher forcing is why decoder-only training is so efficient: a single 8K-token sequence gives 8K next-token predictions from one forward and backward pass. It is also why training and inference behave differently — at inference the model conditions on its *own* earlier outputs, which can drift from anything it saw in training (exposure bias), one motivation for the RL stages in Chapters 15 and 35.
 
+<details class="walk" id="walk-lmloss" data-walk="lm/lmloss"><summary>The language-model loss: how surprised was the model?</summary></details>
+
 ## Full Decoder Pass — Tensor Shapes
 
 <div class="diagram">
@@ -249,6 +251,8 @@ On the first call (**prefill**) the whole prompt is processed at once; afterward
 <span class="callout-title">Ponder</span>
 <p>The open-weight frontier now sits at 1–3 trillion parameters with 3–5% active per token. What does a model like that cost to <em>serve</em> versus to <em>train</em>, and who can actually run the weights they are given? Keep the question in mind for Chapters 31 and 33.</p>
 </div>
+
+<details class="walk" id="walk-sampling" data-walk="lm/sampling"><summary>Sampling: temperature, top-k and top-p</summary></details>
 
 ## Key Takeaways
 

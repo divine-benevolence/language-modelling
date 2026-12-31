@@ -88,6 +88,8 @@ print(token_ids.shape, vectors.shape)
 # torch.Size([1, 4]) torch.Size([1, 4, 4096])
 ```
 
+<details class="walk" id="walk-embed" data-walk="lm/embed"><summary>Embedding: a token number becomes a vector, and back</summary></details>
+
 ## The Evolution of Word Representations
 
 <div class="diagram">
@@ -130,6 +132,8 @@ In modern LLMs, embeddings are **contextual**: the initial embedding lookup prod
 ## Positional Encodings
 
 Attention (covered in [Chapter 4](./04_attention_sdpa_and_mha.md)) is inherently **position-agnostic** — it treats the input as a set, not a sequence. Without positional information, the model can't distinguish "the cat sat on the mat" from "the mat sat on the cat". Positional encodings inject sequence order.
+
+<details class="walk" id="walk-rope" data-walk="lm/rope"><summary>Rotary position embedding: turn queries and keys by their position</summary></details>
 
 ### Sinusoidal (Original Transformer)
 

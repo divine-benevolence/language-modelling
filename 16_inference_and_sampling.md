@@ -128,6 +128,8 @@ Shape the same distribution yourself — temperature, top-k, top-p, min-p — an
 
 <div class="lab" data-lab="sampling"><noscript>Interactive lab: reshape a next-token distribution with temperature, top-k, top-p and min-p, and sample from it. Enable JavaScript to use it.</noscript></div>
 
+<details class="walk" id="walk-sampling" data-walk="lm/sampling"><summary>Sampling: temperature, top-k and top-p</summary></details>
+
 ## Beam Search
 
 Beam search keeps the B highest-scoring partial sequences and extends each by its best continuations:
@@ -192,6 +194,8 @@ $$\mathbb{E}[\text{tokens}] = \frac{1 - \alpha^{K+1}}{1 - \alpha}$$
 | **EAGLE-1/2/3** (2024–25) | A one-layer drafter that reads the target's hidden features; EAGLE-3 fuses features from several layers | Among the highest acceptance rates; built into vLLM, SGLang, TensorRT-LLM |
 | **MTP heads** | DeepSeek-V3/V4's multi-token-prediction modules double as drafters | 85–90% acceptance for the second token |
 | **Prompt / n-gram lookup** | Copy continuations from the prompt itself | Free; great for editing and RAG answers that quote context |
+
+<details class="walk" id="walk-specdec" data-walk="net/specdec"><summary>Speculative decoding: guess with a small model, check with the large one</summary></details>
 
 ## Structured Output and Constrained Decoding
 

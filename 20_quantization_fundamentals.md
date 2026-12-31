@@ -92,6 +92,8 @@ One channel 50× larger than the rest wrecks per-tensor quantization even at 8 b
 
 <div class="lab" data-lab="quant"><noscript>Interactive lab: quantize a weight vector with outliers at different bit-widths and granularities, and see the reconstruction error. Enable JavaScript to use it.</noscript></div>
 
+<details class="walk" id="walk-minmax" data-walk="calib/minmax"><summary>Min–max, per tensor: a conv weight from float32 to int8</summary></details>
+
 ## Quantization Granularity
 
 **Where** you compute scales dramatically affects quality:
@@ -157,6 +159,8 @@ One channel 50× larger than the rest wrecks per-tensor quantization even at 8 b
 
 Effective bits per value with group size 128 and FP16 scale and zero point: 4 + 32/128 = **4.25 bits**. Microscaling formats make the same trade with hardware support: MXFP4 = 4.25 bits (block 32), NVFP4 = 4.5 bits (block 16) — see [Chapter 19](./19_data_types_and_precision.md).
 
+<details class="walk" id="walk-granularity" data-walk="calib/granularity"><summary>Per tensor, per channel, per group: how many scales one weight gets</summary></details>
+
 ## PTQ vs QAT
 
 <div class="diagram">
@@ -187,6 +191,8 @@ Effective bits per value with group size 128 and FP16 scale and zero point: 4 + 
 
 For community quantization of released models, **PTQ dominates** — nobody but the lab has the training pipeline. But by 2025–26 labs increasingly ship **QAT checkpoints** themselves: Google released QAT versions of Gemma 3 for 4-bit use, OpenAI post-trained gpt-oss with its MoE weights in MXFP4, and Moonshot released Kimi K2 Thinking with native INT4 weights from QAT. At the extreme, BitNet b1.58 trains with ternary weights from scratch ([Chapter 21](./21_quantization_techniques.md)). QAT works by inserting *fake quantization* (quantize-dequantize) in the forward pass and passing gradients straight through the rounding ([Chapter 23](./23_knowledge_distillation.md)).
 
+<details class="walk" id="walk-qat" data-walk="qat/qat"><summary>Quantization-aware training: one step with fake quantization</summary></details>
+
 ## Calibration Strategies
 
 PTQ methods need a calibration dataset to determine quantization parameters (scales, zero points). The choice of calibration strategy matters:
@@ -200,6 +206,12 @@ PTQ methods need a calibration dataset to determine quantization parameters (sca
 | **Output-aware (GPTQ, AWQ)** | Minimise error in each layer's *output* on calibration inputs, not in the weights themselves | The basis of modern 4-bit PTQ — Chapter 21 |
 
 Calibration data matters: a few hundred samples representative of real use (chat, code, the target languages) beat random web text, especially for instruction-tuned models.
+
+<details class="walk" id="walk-ema" data-walk="calib/ema"><summary>Min–max with a moving average: an activation range from calibration batches</summary></details>
+
+<details class="walk" id="walk-pct" data-walk="calib/pct"><summary>Percentile clipping: give up the tail to resolve the bulk</summary></details>
+
+<details class="walk" id="walk-mse" data-walk="calib/mse"><summary>MSE grid search: try many clips, keep the best</summary></details>
 
 ## What Gets Quantized
 
@@ -250,6 +262,8 @@ Methods such as SmoothQuant, GPTQ, AWQ, and rotation-based QuaRot/SpinQuant are 
 <span class="callout-title">Ponder</span>
 <p>Massive activations look like a nuisance for quantization, yet the model learned them on purpose — removing them hurts quality. If they act as built-in biases and "no-op" switches for attention, could an architecture provide those functions explicitly and leave every channel well-behaved?</p>
 </div>
+
+<details class="walk" id="walk-oclip" data-walk="calib/oclip"><summary>Outlier decomposition: a dense small part and a sparse exact part</summary></details>
 
 ## Key Takeaways
 

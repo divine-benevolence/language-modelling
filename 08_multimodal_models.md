@@ -34,6 +34,10 @@ In 2023 a "multimodal LLM" meant a text model with a vision adapter bolted on. B
 
 A Vision Transformer (ViT) cuts an image into fixed-size patches, flattens each patch, projects it linearly and runs a transformer encoder over the patch sequence.
 
+<details class="walk" id="walk-vit" data-walk="vision/vit"><summary>ViT: an image becomes a sentence</summary></details>
+
+<details class="walk" id="walk-contrastive" data-walk="lm/contrastive"><summary>CLIP: match pictures and sentences in one table</summary></details>
+
 ### How ViT Works
 
 <div class="diagram">

@@ -53,6 +53,8 @@ Full fine-tuning updates all model weights — expensive in memory, time, and st
 
 **LoRA** (Hu et al., 2021) is the most widely used PEFT method. It freezes all pre-trained weights and injects trainable low-rank decomposition matrices into targeted layers.
 
+<details class="walk" id="walk-lora" data-walk="kd/lora"><summary>LoRA: train a thin correction beside a frozen weight</summary></details>
+
 ### Mathematical Foundation
 
 For a weight matrix `W ∈ ℝ^(d×k)`, instead of updating it directly, LoRA adds a **low-rank bypass**:
@@ -172,6 +174,8 @@ After merging, there's no inference latency penalty. Alternatively, keep adapter
 
 **QLoRA** (Dettmers et al., 2023) enables fine-tuning of very large models on consumer GPUs by combining 4-bit quantisation with LoRA.
 
+<details class="walk" id="walk-qlora" data-walk="kd/qlora"><summary>QLoRA: a 4-bit base with a float adapter</summary></details>
+
 ### QLoRA Components
 
 <div class="diagram">
@@ -269,6 +273,8 @@ where `‖·‖_c` denotes column-wise normalisation and `m ∈ ℝ^(1×k)` is a
 
 **Benchmarks**: in the paper DoRA beats LoRA at the same rank on commonsense reasoning and visual instruction tuning, by roughly 1–4 points, narrowing (not always closing) the gap to full fine-tuning. It costs extra training memory and time for the norm computation; after training it merges like LoRA.
 
+<details class="walk" id="walk-dora" data-walk="kd/dora"><summary>DoRA: train direction and length apart</summary></details>
+
 ---
 
 ## LoRA Variants Comparison
@@ -286,6 +292,12 @@ where `‖·‖_c` denotes column-wise normalisation and `m ∈ ℝ^(1×k)` is a
 | **MoLoRA** | Mixture of LoRA experts | r(d+k)×E | Better | Multiple specialised adapters |
 | **PiSSA** | Initialise A, B from W's top singular vectors; freeze the residual | r(d+k) | Faster convergence | Better start than random A |
 | **LoftQ / QA-LoRA** | Initialise or constrain LoRA to compensate quantization error | r(d+k) | Better than QLoRA at 2–3 bits | Quantization-aware PEFT |
+
+<details class="walk" id="walk-adalora" data-walk="kd/adalora"><summary>AdaLoRA: give rank to the layers that need it</summary></details>
+
+<details class="walk" id="walk-loraplus" data-walk="kd/loraplus"><summary>LoRA+: a faster learning rate for B</summary></details>
+
+<details class="walk" id="walk-loftq" data-walk="kd/loftq"><summary>LoftQ and PiSSA: start the adapter with something useful</summary></details>
 
 ---
 

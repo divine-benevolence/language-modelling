@@ -76,6 +76,8 @@ $$\text{tokens/s} \lesssim \frac{\text{HBM bandwidth}}{\text{weight bytes} + \te
 
 An H100 (3.35 TB/s) serving Llama 3.1 8B in BF16 (16 GB) can therefore produce at most ~200 tokens/s for a single short sequence — no matter how many TFLOP/s it has. Batching amortises the weight reads across sequences; the KV reads cannot be shared, because each sequence has its own cache.
 
+<details class="walk" id="walk-kvcache" data-walk="lm/kvcache"><summary>KV cache: do not compute the past again</summary></details>
+
 ## Tensor Shapes in Detail
 
 <div class="diagram">

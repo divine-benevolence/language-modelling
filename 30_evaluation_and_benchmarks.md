@@ -49,6 +49,8 @@ def sliding_ppl(model, tok, text, max_length=4096, stride=1024):
     return float(torch.exp(torch.tensor(nll_sum / n_scored)))
 ```
 
+<details class="walk" id="walk-lmloss" data-walk="lm/lmloss"><summary>The language-model loss: how surprised was the model?</summary></details>
+
 ## Pass@k and Sampling-Based Metrics
 
 For generative tasks with a checker (code tests, maths answers), **pass@k** is the probability that at least one of k samples is correct. Estimate it without bias from n ≥ k samples of which c are correct:

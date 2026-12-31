@@ -74,6 +74,8 @@ MoE gives the quality of a much larger model at the per-token compute of a small
 </div>
 </div>
 
+<details class="walk" id="walk-moe" data-walk="lm/moe"><summary>Mixture of experts: send every token to two specialists</summary></details>
+
 ### The Router
 
 ```python

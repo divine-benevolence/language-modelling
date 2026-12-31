@@ -14,6 +14,8 @@ related:
 
 ## Loss Functions
 
+<details class="walk" id="walk-lmloss" data-walk="lm/lmloss"><summary>The language-model loss: how surprised was the model?</summary></details>
+
 ### Cross-Entropy Loss — The Foundation
 
 Every LLM is trained to minimise **cross-entropy** between the predicted token distribution and the true next token. This is also called **negative log-likelihood (NLL)**:
@@ -118,6 +120,10 @@ Vision-Language Models combine image and text objectives:
 ---
 
 ## Optimizers
+
+<details class="walk" id="walk-adamw" data-walk="train/adamw"><summary>AdamW: two running averages for every weight</summary></details>
+
+<details class="walk" id="walk-muon" data-walk="train/muon"><summary>Muon: an update that treats all directions alike</summary></details>
 
 ### SGD with Momentum
 
@@ -229,6 +235,8 @@ A spread of 160× between the largest and smallest singular directions becomes a
 
 The learning rate schedule is as important as the optimiser choice for LLM training.
 
+<details class="walk" id="walk-lrsched" data-walk="train/lrsched"><summary>Learning-rate schedule: warm up, then decay</summary></details>
+
 ### Cosine Decay with Warmup
 
 The de facto standard for pre-training:
@@ -280,6 +288,8 @@ $$\mathbf{g} \leftarrow \mathbf{g} \cdot \min\!\left(1, \frac{c}{\|\mathbf{g}\|_
 # In PyTorch
 torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
 ```
+
+<details class="walk" id="walk-accum" data-walk="train/accum"><summary>Gradient accumulation and clipping: a large batch in small pieces</summary></details>
 
 ---
 

@@ -62,6 +62,10 @@ An SFT model follows instructions, but it may also comply with harmful requests,
 </div>
 </div>
 
+<details class="walk" id="walk-rewardmodel" data-walk="rl/rewardmodel"><summary>Reward model: learn a score from comparisons</summary></details>
+
+<details class="walk" id="walk-ppo" data-walk="rl/ppo"><summary>PPO: learn from a batch several times without going too far</summary></details>
+
 ### Stage 2: The Reward Model
 
 Annotators compare pairs of responses; a **Bradley–Terry** model turns comparisons into a scalar score:
@@ -126,6 +130,8 @@ $$\mathcal{L}_{\text{DPO}} = -\log\sigma\!\left(\beta\left[\log\frac{\pi_\theta(
 
 DPO made preference tuning accessible (Zephyr, Tulu 2/3, most open chat models of 2024). Its weakness is being offline: the model never learns from its own mistakes. Many recipes now run **online / iterative DPO** — sample from the current model, score with a reward model or judge, form fresh pairs, repeat.
 
+<details class="walk" id="walk-dpo" data-walk="rl/dpo"><summary>DPO: preferences without a reward model</summary></details>
+
 ### DPO Training with TRL
 
 ```python
@@ -171,6 +177,8 @@ Every token of response *i* gets advantage $A_i$, which plugs into the same clip
 A subtle property: if all G samples get the same reward — all right or all wrong — every advantage is zero and the prompt teaches nothing. The lab below shows how often that happens as the model gets better:
 
 <div class="lab" data-lab="grpo"><noscript>Interactive lab: GRPO group advantages, and the fraction of prompts that give zero gradient as a function of group size and success rate. Enable JavaScript to use it.</noscript></div>
+
+<details class="walk" id="walk-grpo" data-walk="rl/grpo"><summary>GRPO: the group is the yardstick</summary></details>
 
 ### 2025 Refinements
 

@@ -113,6 +113,8 @@ __global__ void matmul_tiled(float* A, float* B, float* C, int M, int K, int N) 
 
 Each element of A and B is loaded from HBM once per tile but reused TILE_SIZE times from shared memory, cutting HBM traffic by about TILE_SIZE×. (This teaching version assumes M, N and K are multiples of TILE_SIZE and uses CUDA cores; production GEMMs use tensor-core instructions, much larger tiles, multi-stage asynchronous pipelines and swizzled shared-memory layouts — which is why you call cuBLAS or CUTLASS rather than writing your own.)
 
+<details class="walk" id="walk-gemm" data-walk="sys/gemm"><summary>Tiled matrix product: finish a block while it is in the cache</summary></details>
+
 ## Triton: GPU Kernels in Python
 
 **Triton** (OpenAI) lets you write GPU kernels in Python, with automatic tiling and shared memory management:

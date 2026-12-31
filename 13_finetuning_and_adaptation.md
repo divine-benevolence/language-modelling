@@ -149,6 +149,8 @@ Fine-tuned models that share a base can often be **merged** by arithmetic on the
 - **Task arithmetic, TIES, DARE**: add the *differences* from the base ("task vectors"), resolving sign conflicts (TIES) or randomly dropping and rescaling deltas (DARE) to reduce interference.
 - Labs use merging routinely to combine specialist post-trained models and to recover capabilities lost in one training stage; the open community uses it to combine fine-tunes on the Hub.
 
+<details class="walk" id="walk-merge" data-walk="lm/merge"><summary>Merging models: add what each has learned</summary></details>
+
 ## Fine-Tuning with TRL
 
 [TRL](https://github.com/huggingface/trl) is Hugging Face's library for SFT, preference optimisation and RL. A QLoRA SFT run:

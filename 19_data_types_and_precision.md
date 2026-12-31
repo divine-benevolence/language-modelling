@@ -54,6 +54,8 @@ Type any number into the explorer and see exactly what each format stores — th
 
 <div class="lab" data-lab="bits"><noscript>Interactive lab: encode a number in FP32, BF16, FP16, FP8, FP6 and FP4 and see the bits and rounding error. Enable JavaScript to use it.</noscript></div>
 
+<details class="walk" id="walk-fp8" data-walk="qat/fp8"><summary>Casting to FP8 (E4M3): sign, exponent, mantissa</summary></details>
+
 ## Why BF16 Beat FP16 for Training
 
 **Exponent bits decide range; mantissa bits decide precision.**
@@ -120,6 +122,8 @@ The fix for tiny formats is a **shared scale per small block**. Each block of 16
 
 NVFP4's smaller blocks and finer-grained (non-power-of-two) scales typically lose less accuracy than MXFP4 at the same element width, at the cost of a quarter-bit more per value. The [Chips guide's Chapter 23](https://divine-benevolence.github.io/chips/23_number_formats_deep_dive.html) works through the encodings bit by bit.
 
+<details class="walk" id="walk-fp4" data-walk="qat/fp4"><summary>Block-scaled FP4: MXFP4 and NVFP4</summary></details>
+
 ## Mixed-Precision Training
 
 Training keeps a **master copy of the weights in FP32** and does the heavy maths in BF16 (or lower):
@@ -149,6 +153,8 @@ for batch in dataloader:
     loss.backward()                                        # no GradScaler needed for BF16 (it is for FP16)
     optimizer.step()                                       # parameters and optimizer state stay FP32
 ```
+
+<details class="walk" id="walk-amp" data-walk="qat/amp"><summary>Automatic mixed precision: scale the loss so that small gradients survive</summary></details>
 
 ## Precision Across the Stack (2026)
 

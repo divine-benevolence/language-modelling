@@ -19,6 +19,8 @@ jobs:
 
       - name: Lab arithmetic tests
         run: node tools/test_labs.js
+      - name: Step-by-step walkthroughs compute, and every one that is used exists
+        run: node tools/test_walks.js
 
       - name: No inline styles in chapters
         run: |

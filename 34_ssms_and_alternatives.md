@@ -51,6 +51,8 @@ with $h_t \in \mathbb{R}^N$ per channel and $\bar A, \bar B$ discretised from co
 </div>
 </div>
 
+<details class="walk" id="walk-ssm" data-walk="lm/ssm"><summary>State space model: a memory of fixed size</summary></details>
+
 ### S4 (2022)
 
 S4 made SSMs competitive on long-range benchmarks: **HiPPO** initialisation of A for long memory; training as a long **convolution** (computed with FFTs, O(T log T)) because a time-invariant recurrence unrolls into one; inference as a recurrence, O(1) per step.

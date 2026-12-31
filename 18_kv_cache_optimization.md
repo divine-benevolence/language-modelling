@@ -50,6 +50,8 @@ Chapter 17 established that the KV cache, not the weights, decides how many requ
 
 **PagedAttention** (Kwon et al., 2023) manages the cache the way an operating system manages RAM.
 
+<details class="walk" id="walk-paging" data-walk="sys/paging"><summary>Paged KV cache: small blocks and a table</summary></details>
+
 ### The Fragmentation Problem
 
 Without paging, each request reserves a contiguous region big enough for its maximum length:
@@ -147,6 +149,8 @@ Watch both allocators handle the same stream of requests:
 
 A new request's prefill is a large burst of compute; dropped into a running batch whole, it stalls every decoding sequence for that step. **Chunked prefill** splits long prompts into chunks (e.g., 512–8K tokens) and mixes them with decode steps, keeping inter-token latency smooth. It is on by default in modern vLLM.
 
+<details class="walk" id="walk-contbatch" data-walk="sys/contbatch"><summary>Continuous batching: a seat is free, the next one gets in</summary></details>
+
 ## Prefix Caching
 
 Requests often share a prefix — a system prompt, tool definitions, a long document, the earlier turns of a conversation, an agent's growing transcript. **Prefix caching** keeps the KV blocks of computed prefixes and reuses them:
@@ -188,6 +192,8 @@ Storing K and V in fewer bits saves memory *and* bandwidth, since decode reads t
 | **QServe** (2024) | W4A8KV4 co-designed kernels | System–algorithm co-design for 4-bit serving |
 | **NVFP4 KV** (2025–26) | Blackwell's 4-bit float with fine-grained block scales | Hardware-supported 4-bit cache |
 
+<details class="walk" id="walk-kvq" data-walk="llmq/kvq"><summary>KV-cache quantization: keys by channel, values by token</summary></details>
+
 ## Eviction and Sparse Reading
 
 Not every cached token matters equally. Two families of ideas:
@@ -216,6 +222,8 @@ StreamingLLM cache layout: [4 sink tokens] + [recent window of 4,092] = fixed 4,
 Eviction is dangerous for multi-turn chat and agents: a token that looked unimportant now may be exactly what a later question needs, and it is gone.
 
 **Read sparsely** — keep the full cache (possibly offloaded) but read only the relevant part each step: Quest selects pages by estimating each page's maximum attention score for the current query; DuoAttention gives full caches to "retrieval heads" and short windows to "streaming heads"; DeepSeek Sparse Attention and DeepSeek-V4 train the selection into the model ([Chapter 5](./05_attention_gqa_mqa_mla.md)). Because nothing is thrown away, these are safer for long, multi-turn use.
+
+<details class="walk" id="walk-kvevict" data-walk="net/kvevict"><summary>KV eviction: forget the tokens nobody looks at</summary></details>
 
 ## Offloading and Tiered Caches
 

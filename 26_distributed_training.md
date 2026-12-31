@@ -96,6 +96,8 @@ out = torch.empty_like(x)
 dist.all_to_all_single(out, x)                                  # chunk j of rank i → rank j
 ```
 
+<details class="walk" id="walk-allreduce" data-walk="train/allreduce"><summary>Ring all-reduce: everyone gets the sum, nobody waits for a leader</summary></details>
+
 ## Data Parallelism (DDP)
 
 Every GPU holds a full replica of the model and processes a different slice of the global batch. After the backward pass the gradients are averaged with an all-reduce, so every replica applies the same update and stays identical.
@@ -171,6 +173,8 @@ fully_shard(model, mp_policy=mp)        # root: embeddings, final norm, head
 optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4)   # optimizer state is created sharded
 ```
 
+<details class="walk" id="walk-zero" data-walk="train/zero"><summary>ZeRO and FSDP: each GPU keeps a part of the training state</summary></details>
+
 ## Tensor Parallelism (TP)
 
 Megatron-style tensor parallelism splits the matrices *inside* each layer across t GPUs. The trick is to pair two matmuls so that only one collective is needed:
@@ -224,6 +228,8 @@ for block in model.layers:
     })
 ```
 
+<details class="walk" id="walk-tensorpar" data-walk="train/tensorpar"><summary>Tensor parallelism: cut the matrix, not the batch</summary></details>
+
 ## Sequence Parallelism (SP)
 
 Between the TP regions sit LayerNorm, dropout and the residual add. Under plain TP every rank computes them redundantly on the full [B, T, d] tensor and stores the full activations. **Sequence parallelism** (Korthikanti et al., 2022) splits those regions along the sequence instead:
@@ -267,6 +273,8 @@ Run every schedule yourself — the simulator below lays out each stage's operat
 <div class="lab" data-lab="pipeline"><noscript>Interactive lab: pipeline schedule simulator for GPipe, 1F1B, interleaved 1F1B and zero-bubble schedules, with stages, micro-batches and chunks; shows the Gantt chart, bubble fraction and activation memory. Enable JavaScript to use it.</noscript></div>
 
 Practicalities: the layer count must divide sensibly across stages, and the embedding and output head make the first and last stages heavier (frameworks put fewer transformer layers there). More micro-batches shrink the bubble but each must be large enough to keep the GPU busy, so PP pushes towards large global batches.
+
+<details class="walk" id="walk-pipeline" data-walk="train/pipeline"><summary>Pipeline parallelism: an assembly line for layers</summary></details>
 
 ## Context Parallelism (CP)
 

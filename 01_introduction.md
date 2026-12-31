@@ -201,6 +201,8 @@ The `Ġ` is how byte-level BPE displays a leading space: the space is part of th
 <p>English prose averages about 0.75 words per token (≈ 1.3 tokens per word) with 100K+ vocabularies. Code, non-Latin scripts and numbers cost more tokens per character — and since price, context length and latency are all counted in tokens, the tokenizer quietly sets the economics of a model.</p>
 </div>
 
+<details class="walk" id="walk-bpe" data-walk="lm/bpe"><summary>Byte-pair encoding: learn tokens by merging pairs</summary></details>
+
 ## The Simplest Language Model
 
 To build intuition, here is the simplest possible language model — a **bigram model** that predicts the next word from the current one only:

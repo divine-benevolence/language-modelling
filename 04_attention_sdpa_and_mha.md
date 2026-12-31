@@ -203,6 +203,8 @@ mask = causal_mask(5)
 
 Training packs several documents into one sequence. A plain causal mask would let document 2 attend to document 1, so modern pipelines use a **block-diagonal causal mask** (document masking) built from the sequence boundaries — FlashAttention's variable-length API and PyTorch's FlexAttention both express it without materialising a T×T matrix.
 
+<details class="walk" id="walk-attention" data-walk="lm/attention"><summary>Scaled dot-product attention with a causal mask</summary></details>
+
 ## Multi-Head Attention (MHA)
 
 <div class="img-caption">
@@ -260,6 +262,8 @@ class MultiHeadAttention(nn.Module):
         # Final projection
         return self.W_o(concat)  # [B, T, d_model]
 ```
+
+<details class="walk" id="walk-mha" data-walk="lm/mha"><summary>Multi-head attention: split, attend, join</summary></details>
 
 ## Self-Attention vs Cross-Attention
 

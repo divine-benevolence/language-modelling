@@ -93,6 +93,8 @@ Dense embeddings capture meaning but miss exact tokens (product codes, function 
 
 A **cross-encoder reranker** then reads each (query, chunk) pair jointly — far more accurate than comparing two independent vectors, and too slow for the whole corpus, which is why it only sees the top candidates.
 
+<details class="walk" id="walk-rag" data-walk="lm/rag"><summary>Retrieval: find the passages before answering</summary></details>
+
 ## A Minimal Pipeline, No Framework
 
 ```python

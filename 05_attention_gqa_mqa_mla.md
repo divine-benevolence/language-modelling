@@ -134,6 +134,8 @@ Trade-off: measurably lower quality than MHA, and training can be less stable. U
 </div>
 </div>
 
+<details class="walk" id="walk-effattn" data-walk="net/effattn"><summary>Grouped-query attention: several queries share one key and value</summary></details>
+
 ### GQA in Practice
 
 | Model | Query Heads (H) | KV Heads (G) | Queries per KV | KV Reduction |
